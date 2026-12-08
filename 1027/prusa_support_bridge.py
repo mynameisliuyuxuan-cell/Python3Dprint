@@ -16,7 +16,7 @@ import numpy as np
 import vtk
 from vtk.util.numpy_support import vtk_to_numpy, numpy_to_vtk
 
-PRUSA_EXE = Path(r'C:\Program Files\Prusa3D\PrusaSlicer\prusa-slicer-console.exe')
+PRUSA_EXE = Path(os.environ.get('LAYERLAB_PRUSA_EXE') or (Path(os.environ.get('ProgramFiles', 'C:/Program Files'))/'Prusa3D/PrusaSlicer/prusa-slicer-console.exe'))
 CENTER = (110., 110.)
 FILAMENT_DIAMETER = 1.75
 

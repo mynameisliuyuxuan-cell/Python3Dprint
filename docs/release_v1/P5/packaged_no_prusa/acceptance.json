@@ -1,0 +1,46 @@
+{
+  "frozen": true,
+  "executable": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\LayerLab.exe",
+  "sys_path": [
+    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\app\\1117",
+    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\app\\1208",
+    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\base_library.zip",
+    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\python3.14\\lib-dynload",
+    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal"
+  ],
+  "cwd": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "startup_without_ai": true,
+    "six_templates": true,
+    "responsive_gallery_keyboard": [
+      [
+        480,
+        1
+      ],
+      [
+        820,
+        2
+      ],
+      [
+        1120,
+        3
+      ]
+    ],
+    "materials_decoded": 10,
+    "material_picker_import": true,
+    "user_output_directory_outside_resources": true,
+    "transform_array": true,
+    "unicode_stl_project": true,
+    "missing_prusa_degrades": true,
+    "gray_relief_without_ai": true,
+    "photo_depth_explicitly_unavailable": true,
+    "settings_and_template_protection": true
+  },
+  "opengl": [
+    "OpenGL vendor string:  NVIDIA Corporation",
+    "OpenGL renderer string:  NVIDIA GeForce RTX 4070 Laptop GPU/PCIe/SSE2",
+    "OpenGL version string:  4.5.0 NVIDIA 566.24"
+  ],
+  "passed": true
+}

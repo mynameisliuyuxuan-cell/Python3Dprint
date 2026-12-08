@@ -1,0 +1,325 @@
+194 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+195 INFO: Python: 3.14.7
+244 INFO: Platform: Windows-11-10.0.26200-SP0
+244 INFO: Python environment: C:\Users\������\PycharmProjects\Python3Dprint\.venv-build
+3481 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\������\\PycharmProjects\\Python3Dprint',
+ 'C:\\Users\\������\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip',
+ 'C:\\Users\\������\\AppData\\Local\\Programs\\Python\\Python314\\DLLs',
+ 'C:\\Users\\������\\AppData\\Local\\Programs\\Python\\Python314\\Lib',
+ 'C:\\Users\\������\\AppData\\Local\\Programs\\Python\\Python314',
+ 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build',
+ 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages',
+ 'C:\\Users\\������\\PycharmProjects\\Python3Dprint']
+4023 INFO: Appending 'datas' from .spec
+4069 INFO: checking Analysis
+4088 INFO: Building because hiddenimports changed
+4088 INFO: Looking for Python shared library...
+4088 INFO: Using Python shared library: C:\Users\������\AppData\Local\Programs\Python\Python314\python314.dll
+4088 INFO: Running Analysis Analysis-00.toc
+4088 INFO: Target bytecode optimization level: 0
+4088 INFO: Initializing module dependency graph...
+4090 INFO: Initializing module graph hook caches...
+4102 INFO: Analyzing modules for base_library.zip ...
+6012 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+6671 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+6845 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+6944 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+6953 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+8888 INFO: Caching module dependency graph...
+8909 INFO: Analyzing C:\Users\������\PycharmProjects\Python3Dprint\main.py
+8911 INFO: Analyzing hidden import 'PyQt6.QtCore'
+8912 INFO: Processing standard module hook 'hook-PyQt6.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+9762 INFO: Processing standard module hook 'hook-PyQt6.QtCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+11037 INFO: Analyzing hidden import 'PyQt6.QtGui'
+11090 INFO: Analyzing hidden import 'PyQt6.QtWidgets'
+11895 INFO: Processing standard module hook 'hook-PyQt6.QtWidgets.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+13665 INFO: Processing standard module hook 'hook-PyQt6.QtGui.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+19963 INFO: Analyzing hidden import 'PyQt6.QtSvg'
+19973 INFO: Processing standard module hook 'hook-PyQt6.QtSvg.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+20180 INFO: Analyzing hidden import 'PyQt6.QtTest'
+20193 INFO: Processing standard module hook 'hook-PyQt6.QtTest.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+20484 INFO: Analyzing hidden import 'numpy'
+20497 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+20835 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+20836 INFO: SetuptoolsInfo: initializing cached setuptools info...
+21787 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+21819 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+21823 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+22061 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+22844 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+22913 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+24018 INFO: Analyzing hidden import 'cv2'
+24023 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+24684 INFO: Analyzing hidden import 'manifold3d'
+24720 INFO: Analyzing hidden import 'vtk'
+24729 INFO: Processing standard module hook 'hook-vtkmodules.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26179 INFO: Processing standard module hook 'hook-vtkmodules.vtkWebCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26242 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonMath.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26301 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonTransforms.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27535 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonDataModel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27723 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonExecutionModel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27793 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27947 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28087 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOImage.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28099 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXMLParser.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28205 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXML.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28233 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonMisc.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28767 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29500 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29593 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingContext2D.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29612 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingFreeType.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29630 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingSceneGraph.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29635 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVtkJS.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29711 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExport.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29732 INFO: Processing standard module hook 'hook-vtkmodules.vtkWebGLExporter.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29813 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonComputationalGeometry.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29835 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonSystem.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29919 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersCellGrid.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29930 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCellGrid.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30009 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLegacy.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30042 INFO: Processing standard module hook 'hook-vtkmodules.vtkDomainsChemistry.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30238 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSources.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30637 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeneral.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30645 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingHyperTreeGrid.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30702 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLabel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30711 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingUI.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+31076 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+31096 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingContextOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+31214 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolume.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+31236 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingMath.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+31269 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolumeOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32056 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionWidgets.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32094 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32100 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsContext2D.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32107 INFO: Processing standard module hook 'hook-vtkmodules.vtkSerializationManager.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32115 INFO: Processing standard module hook 'hook-vtkmodules.vtkTestingSerialization.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32133 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingColor.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32143 INFO: Processing standard module hook 'hook-vtkmodules.vtkTestingRendering.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32356 INFO: Processing standard module hook 'hook-vtkmodules.vtkChartsCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32444 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionStyle.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32586 INFO: Processing standard module hook 'hook-vtkmodules.vtkViewsInfovis.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32594 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVRModels.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32637 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVR.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32657 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingVolumeAMR.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32660 INFO: Processing standard module hook 'hook-vtkmodules.vtkPythonContext2D.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32730 INFO: Processing standard module hook 'hook-vtkmodules.vtkParallelCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32777 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingParallel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32801 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingMatplotlib.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32812 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLOD.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32848 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingLICOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32866 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingImage.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32899 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingGridAxes.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32913 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingExternal.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32920 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingCellGrid.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32936 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOXdmf2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32939 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVeraOut.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32944 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVPIC.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32949 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOTecplotTable.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32954 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOTRUCHAS.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32959 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOSegY.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+32988 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelXML.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33008 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLSDyna.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33011 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelLSDyna.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33079 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExodus.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33086 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallelExodus.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33183 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOGeometry.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33216 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOParallel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33231 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOPLY.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33237 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOPIO.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33240 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMovie.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33244 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOOggTheora.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33248 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOOMF.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33252 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMotionFX.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33282 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOMINC.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33286 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOLANLX3D.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33310 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOImport.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33343 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOIOSS.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33354 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOHDF.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33361 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOH5part.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33365 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOH5Rage.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33374 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOGeoJSON.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33379 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOFLUENTCFF.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33389 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOVideo.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33395 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOFDS.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33437 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOInfovis.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33446 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExportPDF.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33451 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingGL2PSOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33464 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOExportGL2PS.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33467 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOEngys.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33491 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOEnSight.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33495 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOERF.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33501 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCityGML.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33515 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOChemistry.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33528 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCesium3DTiles.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33532 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCONVERGECFD.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33552 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOCGNSReader.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33556 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAvmesh.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33559 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAsynchronous.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33581 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOAMR.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33602 INFO: Processing standard module hook 'hook-vtkmodules.vtkInteractionImage.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33722 INFO: Processing standard module hook 'hook-vtkmodules.vtkInfovisLayout.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33743 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingStencil.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33764 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingStatistics.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33819 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingGeneral.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33822 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33855 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingMorphological.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33871 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingFourier.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+33907 INFO: Processing standard module hook 'hook-vtkmodules.vtkIOSQL.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34188 INFO: Processing standard module hook 'hook-vtkmodules.vtkRenderingAnnotation.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34249 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingHybrid.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34257 INFO: Processing standard module hook 'hook-vtkmodules.vtkGeovisCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34260 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTopology.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34265 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTensor.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34278 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTemporal.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34289 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSelection.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34295 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersSMP.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34298 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersPython.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34306 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersProgrammable.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34425 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersModeling.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34563 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersPoints.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34623 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersStatistics.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34645 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelStatistics.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34658 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersImaging.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34733 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersExtraction.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34805 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeometry.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34889 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersHybrid.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34944 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersHyperTree.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34969 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersTexture.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35090 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35100 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelImaging.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35138 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersParallelDIY2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35234 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeometryPreview.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35324 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersFlowPaths.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35352 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersAMR.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35397 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersGeneric.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35401 INFO: Processing standard module hook 'hook-vtkmodules.vtkDomainsChemistryOpenGL2.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35405 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonPython.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35416 INFO: Processing standard module hook 'hook-vtkmodules.vtkCommonColor.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35444 INFO: Processing standard module hook 'hook-vtkmodules.vtkImagingSources.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35543 INFO: Processing standard module hook 'hook-vtkmodules.vtkInfovisCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35545 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmCore.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35551 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmDataModel.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35589 INFO: Processing standard module hook 'hook-vtkmodules.vtkAcceleratorsVTKmFilters.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35636 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersVerdict.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35648 INFO: Processing standard module hook 'hook-vtkmodules.vtkFiltersReduction.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35659 INFO: Analyzing hidden import 'vtkmodules.qt.QVTKRenderWindowInteractor'
+35682 INFO: Processing standard module hook 'hook-PyQt6.QtOpenGLWidgets.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+36375 INFO: Processing standard module hook 'hook-PyQt6.QtOpenGL.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+36935 INFO: Analyzing hidden import 'unittest.mock'
+37005 INFO: Analyzing hidden import 'networkx'
+38574 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+38763 INFO: Processing standard module hook 'hook-matplotlib.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+39075 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+39368 INFO: Processing standard module hook 'hook-matplotlib.backend_bases.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+39498 INFO: Processing standard module hook 'hook-PIL.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+39591 INFO: Processing standard module hook 'hook-PIL.Image.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+40207 INFO: Processing standard module hook 'hook-PIL.ImageFilter.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+40955 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+41034 INFO: Processing standard module hook 'hook-matplotlib.pyplot.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+41147 INFO: Processing standard module hook 'hook-matplotlib.figure.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+41709 INFO: Processing standard module hook 'hook-dateutil.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+41796 INFO: Processing pre-safe-import-module hook 'hook-six.moves.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+43174 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+43196 INFO: Analyzing hidden import 'vtkmodules.all'
+43204 INFO: Analyzing hidden import 'vtkmodules.generate_pyi'
+43222 INFO: Analyzing hidden import 'vtkmodules.gtk'
+43223 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkGLExtVTKRenderWindow'
+43236 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkGLExtVTKRenderWindowInteractor'
+43244 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkVTKRenderWindow'
+43256 INFO: Analyzing hidden import 'vtkmodules.gtk.GtkVTKRenderWindowInteractor'
+43264 INFO: Analyzing hidden import 'vtkmodules.numpy_interface'
+43265 INFO: Analyzing hidden import 'vtkmodules.numpy_interface._vtk_array_mixin'
+43277 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.algorithms'
+43365 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.array_overrides'
+43502 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.utils'
+43508 INFO: Analyzing hidden import 'vtkmodules.numpy_interface.vtk_partitioned_array'
+43607 INFO: Analyzing hidden import 'vtkmodules.test'
+43608 INFO: Analyzing hidden import 'vtkmodules.test.BlackBox'
+43617 INFO: Analyzing hidden import 'vtkmodules.test.ErrorObserver'
+43619 INFO: Analyzing hidden import 'vtkmodules.test.Testing'
+43628 INFO: Analyzing hidden import 'vtkmodules.test.rtImageTest'
+43632 INFO: Analyzing hidden import 'vtkmodules.tk'
+43633 INFO: Analyzing hidden import 'vtkmodules.tk.vtkLoadPythonTkWidgets'
+43636 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkImageViewerWidget'
+43645 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkPhotoImage'
+43646 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkRenderWidget'
+43656 INFO: Analyzing hidden import 'vtkmodules.tk.vtkTkRenderWindowInteractor'
+43670 INFO: Analyzing hidden import 'vtkmodules.util.colors'
+43675 INFO: Analyzing hidden import 'vtkmodules.util.data_array_selection'
+43678 INFO: Analyzing hidden import 'vtkmodules.util.execution_model'
+43686 INFO: Analyzing hidden import 'vtkmodules.util.keys'
+43687 INFO: Analyzing hidden import 'vtkmodules.util.vtkAlgorithm'
+43691 INFO: Analyzing hidden import 'vtkmodules.util.vtkImageExportToArray'
+43694 INFO: Analyzing hidden import 'vtkmodules.util.vtkImageImportFromArray'
+43697 INFO: Analyzing hidden import 'vtkmodules.util.xarray_support'
+43708 INFO: Analyzing hidden import 'vtkmodules.web'
+43710 INFO: Analyzing hidden import 'vtkmodules.web.camera'
+43734 INFO: Analyzing hidden import 'vtkmodules.web.dataset_builder'
+43757 INFO: Analyzing hidden import 'vtkmodules.web.errors'
+43757 INFO: Analyzing hidden import 'vtkmodules.web.protocols'
+43805 INFO: Analyzing hidden import 'vtkmodules.web.testing'
+C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\vtkmodules\web\testing.py:687: SyntaxWarning: "\." is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\."? A raw string is also an option.
+  fnamePattern = re.compile("([^\.\/\\\]+)\.py")
+43816 INFO: Analyzing hidden import 'vtkmodules.web.utils'
+43821 INFO: Analyzing hidden import 'vtkmodules.web.venv'
+44040 INFO: Analyzing hidden import 'vtkmodules.web.vtkjs_helper'
+44048 INFO: Analyzing hidden import 'vtkmodules.web.wslink'
+44050 INFO: Analyzing hidden import 'vtkmodules.wx'
+44051 INFO: Analyzing hidden import 'vtkmodules.wx.wxVTKRenderWindow'
+44064 INFO: Analyzing hidden import 'vtkmodules.wx.wxVTKRenderWindowInteractor'
+44076 INFO: Analyzing hidden import 'trimesh'
+44078 INFO: Processing standard module hook 'hook-trimesh.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+45232 INFO: Analyzing hidden import 'trimesh.__main__'
+45234 INFO: Analyzing hidden import 'trimesh.path.intersections'
+45235 INFO: Processing module hooks (post-graph stage)...
+45255 INFO: Processing standard module hook 'hook-matplotlib.backends.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+45256 INFO: Matplotlib backend selection method: automatic discovery of used backends
+45571 INFO: Trying determine the default backend as first importable candidate from the list: ['QtAgg', 'Qt5Agg', 'Gtk4Agg', 'Gtk3Agg', 'TkAgg', 'WxAgg']
+46367 INFO: Selected matplotlib backends: ['QtAgg']
+46367 INFO: Extra dists for selected matplotlib backends: []
+46369 INFO: Processing standard module hook 'hook-matplotlib.backends.backend_qtagg.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+46374 INFO: Processing standard module hook 'hook-matplotlib.backends.qt_compat.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+46374 INFO: hook-matplotlib.backends.qt_compat: selected 'PyQt6' as Qt bindings because hook for 'PyQt6' has been run before.
+46658 INFO: Processing standard module hook 'hook-PIL.SpiderImagePlugin.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+46743 INFO: Performing binary vs. data reclassification (666 entries)
+46879 INFO: Looking for ctypes DLLs
+46925 INFO: Analyzing run-time hooks ...
+46928 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46931 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46933 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46935 INFO: Including run-time hook 'pyi_rth_pyqt6.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46937 INFO: Processing pre-find-module-path hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+46938 INFO: Processing standard module hook 'hook-_pyi_rth_utils.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks'
+46940 INFO: Including run-time hook 'pyi_rth_mplconfig.py' from 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+46968 INFO: Creating base_library.zip...
+46986 INFO: Looking for dynamic libraries
+48178 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyQt6\\Qt6\\bin', 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\vtk.libs', 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+48178 INFO: Extra DLL search directories (PATH): ['C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\cv2\\../../x64/vc17/bin', 'C:\\Users\\������\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages\\PyQt6\\Qt6\\bin']
+55038 INFO: Warnings written to C:\Users\������\PycharmProjects\Python3Dprint\build\LayerLab\warn-LayerLab.txt
+55106 INFO: Graph cross-reference written to C:\Users\������\PycharmProjects\Python3Dprint\build\LayerLab\xref-LayerLab.html
+55205 INFO: checking PYZ
+55210 INFO: Building because toc changed
+55210 INFO: Building PYZ (ZlibArchive) C:\Users\������\PycharmProjects\Python3Dprint\build\LayerLab\PYZ-00.pyz
+55685 INFO: Building PYZ (ZlibArchive) C:\Users\������\PycharmProjects\Python3Dprint\build\LayerLab\PYZ-00.pyz completed successfully.
+55715 INFO: checking PKG
+55716 INFO: Building because C:\Users\������\PycharmProjects\Python3Dprint\build\LayerLab\PYZ-00.pyz changed
+55716 INFO: Building PKG (CArchive) LayerLab.pkg
+55736 INFO: Building PKG (CArchive) LayerLab.pkg completed successfully.
+55738 INFO: Bootloader C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+55738 INFO: checking EXE
+55742 INFO: Rebuilding EXE-00.toc because pkg is more recent
+55742 INFO: Building EXE from EXE-00.toc
+55743 INFO: Copying bootloader EXE to C:\Users\������\PycharmProjects\Python3Dprint\build\LayerLab\LayerLab.exe
+55770 INFO: Copying icon to EXE
+55781 INFO: Copying version information to EXE
+55792 INFO: Copying 0 resources to EXE
+55792 INFO: Embedding manifest in EXE
+55806 INFO: Appending PKG archive to EXE
+55831 INFO: Fixing EXE headers
+55889 INFO: Building EXE from EXE-00.toc completed successfully.
+55895 INFO: checking COLLECT
+55904 INFO: Removing dir C:\Users\������\PycharmProjects\Python3Dprint\dist\LayerLab
+56781 INFO: Building COLLECT COLLECT-00.toc
+59351 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+59377 INFO: Build complete! The results are available in: C:\Users\������\PycharmProjects\Python3Dprint\dist

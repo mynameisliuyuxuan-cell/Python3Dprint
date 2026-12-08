@@ -409,7 +409,8 @@ class ModelEditor(ImageReliefViewer):
         if mesh is None:
             QMessageBox.information(self, "尚无模型", "请先载入选中模型或计算非空结果。")
             return
-        dialog = QFileDialog(self, "导出 STL", str(HERE / "加工结果.stl"), "STL (*.stl)")
+        directory = Path(self.experience.directory()) if getattr(self, "experience", None) else HERE
+        dialog = QFileDialog(self, "导出 STL", str(directory / "加工结果.stl"), "STL (*.stl)")
         dialog.setAcceptMode(QFileDialog.AcceptMode.AcceptSave)
         dialog.setDefaultSuffix("stl")
         if dialog.exec():

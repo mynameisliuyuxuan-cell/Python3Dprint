@@ -3,7 +3,7 @@ from pathlib import Path
 import os
 import sys
 import math
-from PyQt6.QtCore import Qt, QSettings, QTimer, QSize
+from PyQt6.QtCore import Qt, QSettings, QTimer, QSize, QStandardPaths
 from PyQt6.QtGui import QIcon, QGuiApplication
 from PyQt6.QtWidgets import (QApplication,QDialog,QVBoxLayout,QHBoxLayout,QLabel,QPushButton,
     QListWidget,QListWidgetItem,QFileDialog,QMessageBox,QMenu,QDockWidget,QProgressBar)
@@ -37,16 +37,18 @@ class RecentProjects:
 class ExampleLibrary(QDialog):
     def __init__(self,w):
         super().__init__(w);self.w=w
-        self.setWindowTitle('LayerLab · 内置示例模型库');self.resize(680,650)
+        self.setWindowTitle('LayerLab · 内置示例模型库');self.resize(820,650)
         layout=QVBoxLayout(self)
         note=QLabel('以模板打开；修改后请另存工程，原始示例始终保留。');note.setWordWrap(True);layout.addWidget(note)
-        self.list=QListWidget();self.list.setIconSize(QSize(164,112));self.list.setWordWrap(True)
+        from example_grid_1208 import ExampleGrid
+        self.list=ExampleGrid()
         for prefix,title,description in EXAMPLES:
             paths=list(LIBRARY.glob(prefix+'*/*.meshwork'))
             if not paths:continue
             item=QListWidgetItem(QIcon(str(HERE/'assets/examples'/(prefix+'.png'))),f'{title}\n{description}')
             item.setData(Qt.ItemDataRole.UserRole,str(paths[0]));item.setToolTip(description)
-            item.setSizeHint(QSize(580,124));self.list.addItem(item)
+            item.setData(Qt.ItemDataRole.UserRole+1,title);item.setData(Qt.ItemDataRole.UserRole+2,description)
+            item.setSizeHint(QSize(240,232));self.list.addItem(item)
         layout.addWidget(self.list)
         row=QHBoxLayout();row.addStretch();close=QPushButton('关闭');close.clicked.connect(self.reject)
         open_button=QPushButton('打开选中示例');open_button.setObjectName('primary');open_button.clicked.connect(self.open_selected)
@@ -90,9 +92,15 @@ class Experience:
         self.timer=QTimer(w);self.timer.setInterval(200);self.timer.timeout.connect(self.sync);self.timer.start();self.sync()
 
     def directory(self):
-        value=Path(str(self.settings.value('files/directory',str(HERE))))
-        return str(value if value.is_dir() else HERE)
-    def remember_directory(self,path):self.settings.setValue('files/directory',str(Path(path).resolve().parent))
+        default=Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation) or str(Path.home()))
+        if not default.is_dir():default=Path.home()
+        value=Path(str(self.settings.value('files/directory',str(default))))
+        internal=value.resolve().is_relative_to(HERE.resolve()) or getattr(sys,'frozen',False) and value.resolve().is_relative_to(Path(sys._MEIPASS))
+        return str(value if value.is_dir() and not internal else default)
+    def remember_directory(self,path):
+        directory=Path(path).resolve().parent
+        if directory.is_relative_to(HERE.resolve()) or getattr(sys,'frozen',False) and directory.is_relative_to(Path(sys._MEIPASS)):return
+        self.settings.setValue('files/directory',str(directory))
     def refresh_recent(self):
         self.recent_menu.clear()
         for path in self.recent.paths():
@@ -195,6 +203,11 @@ class ModelEditor(Workbench):
             path=os.environ.get('LAYERLAB_SETTINGS_FILE')
             settings=QSettings(path,QSettings.Format.IniFormat) if path else QSettings('LayerLab','Course')
         self.experience=Experience(self,settings)
+        import runtime_dependencies_1208 as runtime
+        runtime.apply(self)
+        self.menuBar().actions()[0].menu().addAction('外部依赖设置…',lambda:runtime.show_dialog(self))
+        from material_library_1208 import install
+        install(self)
     def showEvent(self,event):
         super().showEvent(event)
         if self.experience:QTimer.singleShot(0,self.experience.clamp_window)
@@ -302,6 +315,12 @@ class ModelEditor(Workbench):
         if self.result is not None:
             self._preview_outdated=False;self._result_epoch+=1
             if self.editor_slice_stale():self.invalidate_support();self._slice_state='stale'
+    def generate_relief(self):
+        from runtime_dependencies_1208 import ai_available,local_dpt
+        if self.mode.currentIndex()==0 and (not ai_available() or local_dpt(self.experience.settings) is None):
+            QMessageBox.information(self,'照片深度功能未就绪','基础版支持灰度高度图浮雕。照片深度需使用源码环境、可选 AI 依赖及已有 DPT 权重；不会自动下载。')
+            return
+        super().generate_relief()
     def finish_relief(self):
         if self.relief_future is None:return
         super().finish_relief()

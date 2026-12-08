@@ -1,0 +1,30 @@
+[
+  {
+    "mode": "full",
+    "executable": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\LayerLab.exe",
+    "pid": 65700,
+    "exit_code": 0,
+    "elapsed": 8.800524600083008,
+    "working_directory": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa",
+    "path_sanitized": true,
+    "process_exited": true,
+    "passed": true,
+    "independent_imports": true,
+    "remaining_children": [],
+    "process_probe_exit": 0
+  },
+  {
+    "mode": "no_prusa",
+    "executable": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\LayerLab.exe",
+    "pid": 65392,
+    "exit_code": 0,
+    "elapsed": 6.366593499900773,
+    "working_directory": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa",
+    "path_sanitized": true,
+    "process_exited": true,
+    "passed": true,
+    "independent_imports": true,
+    "remaining_children": [],
+    "process_probe_exit": 0
+  }
+]

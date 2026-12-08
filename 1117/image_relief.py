@@ -1,4 +1,5 @@
 from functools import lru_cache
+import os
 from pathlib import Path
 
 import cv2
@@ -41,11 +42,11 @@ def depth_model():
             r"^neck\.fusion_stage\.layers\.0\.residual_layer1\.convolution[12]\.(weight|bias)$"
         ]
 
-    cache = Path("E:/huggingface/hub")
+    cache = Path(os.environ.get('HF_HUB_CACHE') or (Path(os.environ.get('HF_HOME', str(Path.home()/'.cache/huggingface')))/'hub'))
     options = {"local_files_only": True}
     if cache.is_dir():
         options["cache_dir"] = str(cache)
-    name = "Intel/dpt-large"
+    name = os.environ.get('LAYERLAB_DPT_MODEL') or 'Intel/dpt-large'
     processor = AutoImageProcessor.from_pretrained(name, **options)
     model, loading = CheckpointDPT.from_pretrained(name, output_loading_info=True, **options)
     for category in ('missing_keys', 'unexpected_keys', 'mismatched_keys', 'error_msgs'):

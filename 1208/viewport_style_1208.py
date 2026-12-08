@@ -5,6 +5,8 @@ Only the independent display grid receives cell colors.
 Flat interpolation deliberately preserves mechanical edges and mesh detail.
 """
 import vtk
+import os
+from pathlib import Path
 from PyQt6.QtCore import QObject, QTimer, QSize, Qt
 from PyQt6.QtGui import QIcon, QPixmap, QColor
 from PyQt6.QtWidgets import QLabel, QSizePolicy
@@ -53,7 +55,7 @@ class ViewportStyle(QObject):
         self.empty_guide.SetInput('LayerLab\n打开工程或导入 STL，开始模型加工')
         text = self.empty_guide.GetTextProperty()
         text.SetFontFamily(vtk.VTK_FONT_FILE)
-        text.SetFontFile('C:/Windows/Fonts/msyh.ttc')
+        text.SetFontFile(str(Path(os.environ.get('WINDIR','C:/Windows'))/'Fonts/msyh.ttc'))
         text.SetFontSize(18); text.SetColor(.63,.69,.74)
         text.SetJustificationToCentered(); text.SetVerticalJustificationToCentered()
         self.empty_guide.GetPositionCoordinate().SetCoordinateSystemToNormalizedViewport()

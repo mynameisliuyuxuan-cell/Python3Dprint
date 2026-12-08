@@ -1,0 +1,192 @@
+{
+  "tracked_media": [
+    "0929/0929test2.png",
+    "0929/face.jpg",
+    "0929/face_depth.png",
+    "1020/lightning_preview.png",
+    "1027/previews/pose_prusa_preview.png",
+    "1027/previews/support_comparison_preview.png",
+    "1027/previews/support_lab_chinese.png",
+    "1027/previews/tree_diagnostics_preview.png",
+    "1117/china_etopo_depth.png",
+    "1117/china_full_etopo_depth.png",
+    "1117/china_standard_map.jpg",
+    "1117/crater_lake_depth.png",
+    "1117/death_valley_depth.png",
+    "1117/grand_canyon_depth.png",
+    "1117/mississippi_meanders_depth.png",
+    "1117/mount_rainier_depth.png",
+    "1208/assets/examples/01.png",
+    "1208/assets/examples/02.png",
+    "1208/assets/examples/03.png",
+    "1208/assets/examples/04.png",
+    "1208/assets/examples/05.png",
+    "1208/assets/examples/06.png",
+    "1208/preview.png"
+  ],
+  "sensitive_named_tracked": [],
+  "history_sensitive_names": [],
+  "findings": [
+    {
+      "path": "0929/program/test3.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        4,
+        5
+      ]
+    },
+    {
+      "path": "1027/README_姿态与Prusa对照.md",
+      "rule": "personal_absolute_path",
+      "lines": [
+        45
+      ]
+    },
+    {
+      "path": "1117/image_relief.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        44
+      ]
+    },
+    {
+      "path": "1208/build_practical_models.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        7
+      ]
+    },
+    {
+      "path": "docs/final_ui/capture_baseline.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3,
+        31
+      ]
+    },
+    {
+      "path": "docs/final_ui/check_product_ui.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/final_ui/final_acceptance_1208.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        6,
+        11
+      ]
+    },
+    {
+      "path": "docs/final_ui/verify_depth_branch.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3,
+        7
+      ]
+    },
+    {
+      "path": "docs/final_ui/verify_depth_guard.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/release_v1/P1/capture_P1.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3,
+        31
+      ]
+    },
+    {
+      "path": "docs/release_v1/P1/run_P1.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/release_v1/P2/capture_P2.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3,
+        31
+      ]
+    },
+    {
+      "path": "docs/release_v1/P2/check_p2_ui.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        5
+      ]
+    },
+    {
+      "path": "docs/release_v1/P2/finalize_p2_checks.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/release_v1/P2/run_release_p2.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/release_v1/P3/p3_capture.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        4
+      ]
+    },
+    {
+      "path": "docs/release_v1/P3/p3_finalize.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        3
+      ]
+    },
+    {
+      "path": "docs/release_v1/P3/p3_interaction.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        4
+      ]
+    },
+    {
+      "path": "docs/release_v1/P4/p4_capture.py",
+      "rule": "personal_absolute_path",
+      "lines": [
+        4
+      ]
+    },
+    {
+      "path": "施工日志.md",
+      "rule": "personal_absolute_path",
+      "lines": [
+        23,
+        40,
+        41,
+        43,
+        93,
+        146,
+        155,
+        167,
+        240,
+        377
+      ]
+    }
+  ],
+  "user_authorized_course_media": [
+    "0929/face.jpg",
+    "0929/face_depth.png",
+    "1117 terrain and map images"
+  ],
+  "private_enrollment_data_in_base_bundle": false
+}

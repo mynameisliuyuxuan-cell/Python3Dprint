@@ -1,0 +1,17 @@
+{
+  "software": {
+    "file": "LayerLab-v1.0-course-Windows-x64.zip",
+    "bytes": 204928782,
+    "sha256": "75e019a0000b3dfc0764c63ca89ae606cb3ba04a1a873913173f64dd08c64255"
+  },
+  "source": {
+    "file": "LayerLab-v1.0-course-Source.zip",
+    "bytes": 5996533,
+    "sha256": "2e7f503d1e8fe8e13482e216a0f03d0535408298993f041b5f94b4d3b8748b43"
+  },
+  "exe_sha256": "8101f1156cf05804053fe23b9514853e6541048723b0172ff4d6b42fa9297c87",
+  "bundle_bytes": 592178225,
+  "files": 1173,
+  "source_files": 253,
+  "source_scope": "All tracked Python source, build/config/docs, final runtime examples/materials; historical large model binaries excluded"
+}

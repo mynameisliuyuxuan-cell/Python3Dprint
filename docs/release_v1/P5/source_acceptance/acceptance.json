@@ -1,0 +1,37 @@
+{
+  "frozen": false,
+  "executable": "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint\\.venv-build\\Scripts\\python.exe",
+  "sys_path": [
+    "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint\\1117",
+    "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint\\1208",
+    "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint",
+    "C:\\Users\\刘雨轩\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip",
+    "C:\\Users\\刘雨轩\\AppData\\Local\\Programs\\Python\\Python314\\DLLs",
+    "C:\\Users\\刘雨轩\\AppData\\Local\\Programs\\Python\\Python314\\Lib",
+    "C:\\Users\\刘雨轩\\AppData\\Local\\Programs\\Python\\Python314",
+    "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint\\.venv-build",
+    "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint\\.venv-build\\Lib\\site-packages"
+  ],
+  "cwd": "C:\\Users\\刘雨轩\\PycharmProjects\\Python3Dprint",
+  "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "startup_without_ai": true,
+    "six_templates": true,
+    "materials_decoded": 10,
+    "transform_array": true,
+    "unicode_stl_project": true,
+    "real_prusa": {
+      "version": "2.9.6",
+      "layers": 27,
+      "segments": 6325
+    },
+    "gray_relief_without_ai": true,
+    "settings_and_template_protection": true
+  },
+  "opengl": [
+    "OpenGL vendor string:  NVIDIA Corporation",
+    "OpenGL renderer string:  NVIDIA GeForce RTX 4070 Laptop GPU/PCIe/SSE2",
+    "OpenGL version string:  4.5.0 NVIDIA 566.24"
+  ],
+  "passed": true
+}

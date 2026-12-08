@@ -7,7 +7,7 @@ import vtk
 from final_ui_1208 import line_icon
 
 APP_NAME='层构 LayerLab'
-APP_VERSION='0.3.0-course'
+APP_VERSION='1.0-course'
 
 
 class ProductUI(QObject):

@@ -1,0 +1,65 @@
+Requirement already satisfied: PyQt6==6.12.0 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 2)) (6.12.0)
+Collecting PyQt6-Qt6==6.12.0 (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 3))
+  Downloading pyqt6_qt6-6.12.0-py3-none-win_amd64.whl.metadata (552 bytes)
+Collecting PyQt6-sip==13.13.0 (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 4))
+  Downloading pyqt6_sip-13.13.0-cp314-cp314-win_amd64.whl.metadata (516 bytes)
+Requirement already satisfied: vtk==9.7.1 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 5)) (9.7.1)
+Requirement already satisfied: numpy==2.5.3 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 6)) (2.5.3)
+Requirement already satisfied: trimesh==5.1.0 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 7)) (5.1.0)
+Requirement already satisfied: manifold3d==3.5.5 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 8)) (3.5.5)
+Requirement already satisfied: opencv-python==5.0.0.93 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 9)) (5.0.0.93)
+Requirement already satisfied: matplotlib==3.11.2 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 10)) (3.11.2)
+Requirement already satisfied: contourpy==1.4.0 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 11)) (1.4.0)
+Requirement already satisfied: cycler==0.12.1 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 12)) (0.12.1)
+Collecting fonttools==4.66.0 (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 13))
+  Downloading fonttools-4.66.0-cp314-cp314-win_amd64.whl.metadata (131 kB)
+Requirement already satisfied: kiwisolver==1.5.1 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 14)) (1.5.1)
+Collecting pillow==12.3.0 (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 15))
+  Downloading pillow-12.3.0-cp314-cp314-win_amd64.whl.metadata (9.3 kB)
+Requirement already satisfied: pyparsing==3.3.3 in .\.venv-build\Lib\site-packages (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 16)) (3.3.3)
+Collecting python-dateutil==2.9.0.post0 (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 17))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting six==1.17.0 (from -r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 18))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Requirement already satisfied: pyinstaller==6.22.3 in .\.venv-build\Lib\site-packages (from -r requirements-build.txt (line 2)) (6.22.3)
+Requirement already satisfied: pyinstaller-hooks-contrib==2026.11 in .\.venv-build\Lib\site-packages (from -r requirements-build.txt (line 3)) (2026.11)
+Requirement already satisfied: packaging>=20.0 in .\.venv-build\Lib\site-packages (from matplotlib==3.11.2->-r C:\Users\������\PycharmProjects\Python3Dprint\requirements.txt (line 10)) (26.4)
+Requirement already satisfied: altgraph in .\.venv-build\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 2)) (0.17.5)
+Requirement already satisfied: pefile>=2022.5.30 in .\.venv-build\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 2)) (2024.8.26)
+Requirement already satisfied: pywin32-ctypes>=0.2.1 in .\.venv-build\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 2)) (0.2.3)
+Requirement already satisfied: setuptools>=42.0.0 in .\.venv-build\Lib\site-packages (from pyinstaller==6.22.3->-r requirements-build.txt (line 2)) (84.2.1)
+Downloading pyqt6_qt6-6.12.0-py3-none-win_amd64.whl (79.7 MB)
+   ---------------------------------------- 79.7/79.7 MB 1.7 MB/s  0:01:21
+Downloading pyqt6_sip-13.13.0-cp314-cp314-win_amd64.whl (55 kB)
+Downloading fonttools-4.66.0-cp314-cp314-win_amd64.whl (2.5 MB)
+   ---------------------------------------- 2.5/2.5 MB 1.7 MB/s  0:00:01
+Downloading pillow-12.3.0-cp314-cp314-win_amd64.whl (7.2 MB)
+   ---------------------------------------- 7.2/7.2 MB 2.1 MB/s  0:00:03
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Installing collected packages: PyQt6-Qt6, six, PyQt6-sip, pillow, fonttools, python-dateutil
+  Attempting uninstall: PyQt6-Qt6
+    Found existing installation: PyQt6-Qt6 6.12.1
+    Uninstalling PyQt6-Qt6-6.12.1:
+      Successfully uninstalled PyQt6-Qt6-6.12.1
+  Attempting uninstall: PyQt6-sip
+    Found existing installation: PyQt6_sip 13.13.1
+    Uninstalling PyQt6_sip-13.13.1:
+      Successfully uninstalled PyQt6_sip-13.13.1
+  Attempting uninstall: pillow
+    Found existing installation: pillow 13.0.0
+    Uninstalling pillow-13.0.0:
+      Successfully uninstalled pillow-13.0.0
+  Attempting uninstall: fonttools
+    Found existing installation: fonttools 4.69.1
+    Uninstalling fonttools-4.69.1:
+      Successfully uninstalled fonttools-4.69.1
+  Attempting uninstall: python-dateutil
+    Found existing installation: python-dateutil 4.0.0
+    Uninstalling python-dateutil-4.0.0:
+      Successfully uninstalled python-dateutil-4.0.0
+
+Successfully installed PyQt6-Qt6-6.12.0 PyQt6-sip-13.13.0 fonttools-4.66.0 pillow-12.3.0 python-dateutil-2.9.0.post0 six-1.17.0
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3
+[notice] To update, run: C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Scripts\python.exe -m pip install --upgrade pip

@@ -1,0 +1,92 @@
+test_cancel_geometry_does_not_apply_result (test_experience_1208.ExperienceTests.test_cancel_geometry_does_not_apply_result) ... ok
+test_custom_color_and_corrupt_recent_preferences (test_experience_1208.ExperienceTests.test_custom_color_and_corrupt_recent_preferences) ... ok
+test_late_slice_is_discarded (test_experience_1208.ExperienceTests.test_late_slice_is_discarded) ... ok
+test_missing_recent_is_reported_and_removed (test_experience_1208.ExperienceTests.test_missing_recent_is_reported_and_removed) ... ok
+test_modified_geometry_discards_paths_and_blocks_slice (test_experience_1208.ExperienceTests.test_modified_geometry_discards_paths_and_blocks_slice) ... ok
+test_new_project_clears_slice_source (test_experience_1208.ExperienceTests.test_new_project_clears_slice_source) ... ok
+test_offscreen_window_is_clamped (test_experience_1208.ExperienceTests.test_offscreen_window_is_clamped) ... ok
+test_open_mesh_volume_is_not_claimed (test_experience_1208.ExperienceTests.test_open_mesh_volume_is_not_claimed) ... ok
+test_recent_limit_order_dedup_clear (test_experience_1208.ExperienceTests.test_recent_limit_order_dedup_clear) ... ok
+test_recent_open_and_unsaved_cancel (test_experience_1208.ExperienceTests.test_recent_open_and_unsaved_cancel) ... ok
+test_recomputed_result_invalidates_same_revision_slice (test_experience_1208.ExperienceTests.test_recomputed_result_invalidates_same_revision_slice) ... ok
+test_settings_restore_preferences_only (test_experience_1208.ExperienceTests.test_settings_restore_preferences_only) ... ok
+test_six_templates_and_original_protection (test_experience_1208.ExperienceTests.test_six_templates_and_original_protection) ... ok
+test_slice_failure_has_real_error_state (test_experience_1208.ExperienceTests.test_slice_failure_has_real_error_state) ... ok
+test_template_save_as_user_project (test_experience_1208.ExperienceTests.test_template_save_as_user_project) ... ok
+test_unsaved_save_cancel_prevents_navigation (test_experience_1208.ExperienceTests.test_unsaved_save_cancel_prevents_navigation) ... ok
+test_circle (test_mesh_1208.GeometryTests.test_circle) ... ERROR
+test_containment_and_cavity (test_mesh_1208.GeometryTests.test_containment_and_cavity) ... ok
+test_disjoint_and_empty (test_mesh_1208.GeometryTests.test_disjoint_and_empty) ... ok
+test_grid (test_mesh_1208.GeometryTests.test_grid) ... ok
+test_known_volumes (test_mesh_1208.GeometryTests.test_known_volumes) ... ok
+test_reject_bad_inputs (test_mesh_1208.GeometryTests.test_reject_bad_inputs) ... ok
+test_touching (test_mesh_1208.GeometryTests.test_touching) ... ok
+test_transform (test_mesh_1208.GeometryTests.test_transform) ... ok
+test_unicode_export_roundtrip (test_mesh_1208.GeometryTests.test_unicode_export_roundtrip) ... ok
+test_array_gap_and_alignment (test_practical_1208.PracticalTests.test_array_gap_and_alignment) ... ERROR
+test_cutting_and_no_coplanar_surfaces (test_practical_1208.PracticalTests.test_cutting_and_no_coplanar_surfaces) ... ok
+test_live_preview_and_stale_generation (test_practical_1208.PracticalTests.test_live_preview_and_stale_generation) ... ok
+test_multiple_holes_workflow (test_practical_1208.PracticalTests.test_multiple_holes_workflow) ... ERROR
+test_project_roundtrip (test_practical_1208.PracticalTests.test_project_roundtrip) ... ok
+test_shared_slicer_transfer (test_practical_1208.PracticalTests.test_shared_slicer_transfer) ... ok
+test_step_unit_and_keyboard (test_practical_1208.PracticalTests.test_step_unit_and_keyboard) ... ok
+test_uniform_dimension_position_undo (test_practical_1208.PracticalTests.test_uniform_dimension_position_undo) ... ok
+
+======================================================================
+ERROR: test_circle (test_mesh_1208.GeometryTests.test_circle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\������\PycharmProjects\Python3Dprint\1208\test_mesh_1208.py", line 59, in test_circle
+    self.assertEqual(len(result.split()), 4)
+                         ~~~~~~~~~~~~^^
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\base.py", line 1454, in split
+    return graph.split(self, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\graph.py", line 388, in split
+    components = connected_components(
+        edges=adjacency, nodes=np.arange(len(mesh.faces)), min_len=min_len, engine=engine
+    )
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\graph.py", line 498, in connected_components
+    raise ImportError("no graph engines available!")
+ImportError: no graph engines available!
+
+======================================================================
+ERROR: test_array_gap_and_alignment (test_practical_1208.PracticalTests.test_array_gap_and_alignment)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\������\PycharmProjects\Python3Dprint\1208\test_practical_1208.py", line 136, in test_array_gap_and_alignment
+    self.assertEqual(len(w.result.split()),2)
+                         ~~~~~~~~~~~~~~^^
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\base.py", line 1454, in split
+    return graph.split(self, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\graph.py", line 388, in split
+    components = connected_components(
+        edges=adjacency, nodes=np.arange(len(mesh.faces)), min_len=min_len, engine=engine
+    )
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\graph.py", line 498, in connected_components
+    raise ImportError("no graph engines available!")
+ImportError: no graph engines available!
+
+======================================================================
+ERROR: test_multiple_holes_workflow (test_practical_1208.PracticalTests.test_multiple_holes_workflow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\������\PycharmProjects\Python3Dprint\1208\test_practical_1208.py", line 158, in test_multiple_holes_workflow
+    self.assertEqual(len(w.sources['B'].split()),2)
+                         ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\base.py", line 1454, in split
+    return graph.split(self, **kwargs)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\graph.py", line 388, in split
+    components = connected_components(
+        edges=adjacency, nodes=np.arange(len(mesh.faces)), min_len=min_len, engine=engine
+    )
+  File "C:\Users\������\PycharmProjects\Python3Dprint\.venv-build\Lib\site-packages\trimesh\graph.py", line 498, in connected_components
+    raise ImportError("no graph engines available!")
+ImportError: no graph engines available!
+
+----------------------------------------------------------------------
+Ran 33 tests in 16.940s
+
+FAILED (errors=3)

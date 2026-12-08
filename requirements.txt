@@ -1,0 +1,20 @@
+# Core runtime: validated versions, intentionally excludes AI/camera experiments.
+PyQt6==6.12.0
+PyQt6-Qt6==6.12.0
+PyQt6-sip==13.13.0
+vtk==9.7.1
+numpy==2.5.3
+trimesh==5.1.0
+manifold3d==3.5.5
+opencv-python==5.0.0.93
+matplotlib==3.11.2
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.66.0
+kiwisolver==1.5.1
+pillow==12.3.0
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+six==1.17.0
+networkx==3.7
+packaging==26.4

@@ -15,3 +15,10 @@ ENV/
 !.env.example
 # Generated Prusa comparison files (STL, G-code and runtime cache)
 /1027/prusa_compare_cache/
+
+# P5 isolated builds, deployment trials and archives
+.venv-build/
+build/
+dist/
+release/
+*.egg-info/

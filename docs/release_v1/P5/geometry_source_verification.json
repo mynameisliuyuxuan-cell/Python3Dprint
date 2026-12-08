@@ -1,0 +1,10 @@
+{
+  "core_unchanged": [
+    "1208/mesh_tools_1208.py",
+    "1110/model_viewer.py",
+    "1117/image_relief_viewer.py"
+  ],
+  "render_policy": "P4 frozen; only font directory made portable",
+  "runtime_source_matches_checkout": true,
+  "stl_matches_P4_bytes": true
+}
