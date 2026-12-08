@@ -1,0 +1,24 @@
+[
+  {
+    "test": "heightmap",
+    "triangles": 159996,
+    "closed": true,
+    "seconds": 0.4
+  },
+  {
+    "test": "photo_depth",
+    "triangles": 159996,
+    "closed": true,
+    "seconds": 11.44
+  },
+  {
+    "test": "photo_relief_actual_slice",
+    "layers": 27,
+    "segments": 26175,
+    "play_pause_seek_return": true
+  },
+  {
+    "test": "shell_project_boolean_apply_undo_redo",
+    "passed": true
+  }
+]

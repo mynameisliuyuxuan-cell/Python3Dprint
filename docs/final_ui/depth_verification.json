@@ -1,0 +1,11 @@
+{
+  "branch_calls": 0,
+  "output_identical": true,
+  "finite": true,
+  "shape": [
+    1,
+    384,
+    384
+  ],
+  "ignored": "only stage0 residual_layer1 convolution1/2 weight/bias"
+}

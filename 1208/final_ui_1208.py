@@ -110,3 +110,6 @@ def install(w):
 
     from product_ui_1208 import install as install_product
     install_product(w)
+
+    from compact_ui_1208 import install as install_compact
+    install_compact(w)

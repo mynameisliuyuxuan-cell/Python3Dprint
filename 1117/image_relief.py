@@ -31,7 +31,15 @@ def preview_rgb(image):
 
 @lru_cache(maxsize=1)
 def depth_model():
-    from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+    from transformers import AutoImageProcessor, DPTForDepthEstimation
+
+    class CheckpointDPT(DPTForDepthEstimation):
+        # Fusion stage 0 receives no residual, so residual_layer1 is never
+        # executed. Intel's checkpoint omits these four unused tensors.
+        # Keep the ignore list exact: missing active weights must still fail.
+        _keys_to_ignore_on_load_missing = [
+            r"^neck\.fusion_stage\.layers\.0\.residual_layer1\.convolution[12]\.(weight|bias)$"
+        ]
 
     cache = Path("E:/huggingface/hub")
     options = {"local_files_only": True}
@@ -39,7 +47,11 @@ def depth_model():
         options["cache_dir"] = str(cache)
     name = "Intel/dpt-large"
     processor = AutoImageProcessor.from_pretrained(name, **options)
-    model = AutoModelForDepthEstimation.from_pretrained(name, **options).eval()
+    model, loading = CheckpointDPT.from_pretrained(name, output_loading_info=True, **options)
+    for category in ('missing_keys', 'unexpected_keys', 'mismatched_keys', 'error_msgs'):
+        if loading.get(category):
+            raise RuntimeError(f"深度模型权重校验失败（{category}）：{loading[category]}")
+    model.eval()
     return processor, model
 
 
