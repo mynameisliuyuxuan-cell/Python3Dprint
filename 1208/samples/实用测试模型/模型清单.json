@@ -1,0 +1,44 @@
+[
+  {
+    "name": "01_L形安装支架_打孔",
+    "operation": "difference",
+    "task": "测试孔组平移、孔径缩放、支架旋转后落地。成品包含底座和立面的四个安装孔。",
+    "triangles": 1578,
+    "volume_mm3": 19675.56
+  },
+  {
+    "name": "02_电子盒外壳_开接口",
+    "operation": "difference",
+    "task": "测试长方体接口开槽：改变 B 的 X 尺寸调整接口宽度，改变 Z 位置调整接口高度；也可旋转切刀。",
+    "triangles": 48,
+    "volume_mm3": 25028.0
+  },
+  {
+    "name": "03_法兰盘_六孔环形阵列",
+    "operation": "difference",
+    "task": "测试环形孔组与交集：先用 A−B 得到六孔法兰；可切换交集观察实际被扣除的六根孔柱。",
+    "triangles": 3096,
+    "volume_mm3": 14362.527
+  },
+  {
+    "name": "04_理线夹_圆槽与安装孔",
+    "operation": "difference",
+    "task": "测试复合切刀开槽。沿 X/Y/Z 移动 B 可观察圆槽、开口和安装孔如何同时改变；测试等比例与非等比例尺寸。",
+    "triangles": 1064,
+    "volume_mm3": 7293.921
+  },
+  {
+    "name": "05_支架加筋_布尔并集",
+    "operation": "union",
+    "task": "测试结构加筋：并集将三角加强筋融合到支架。移动 B 的 X 位置可改变筋的位置；融合后可对成品做矩形阵列。",
+    "triangles": 38,
+    "volume_mm3": 21068.0
+  },
+  {
+    "name": "06_半圆管托_交集裁形",
+    "operation": "intersection",
+    "task": "测试交集裁形：保留圆管与裁形框的共同部分，得到半圆管托。改变 B 的高度或位置观察裁切边界；差集则保留另一侧。",
+    "triangles": 388,
+    "volume_mm3": 8589.262
+  }
+]

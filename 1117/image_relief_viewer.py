@@ -6,12 +6,12 @@ import sys
 from tempfile import NamedTemporaryFile
 
 import cv2
-from PyQt6.QtCore import QEvent, QPoint, QRect, Qt, QTimer, pyqtSignal
-from PyQt6.QtGui import QAction, QColor, QImage, QPixmap
+from PyQt6.QtCore import QEvent, QPoint, QRect, QSize, Qt, QTimer, pyqtSignal
+from PyQt6.QtGui import QAction, QColor, QIcon, QImage, QPixmap
 from PyQt6.QtWidgets import (
     QApplication, QCheckBox, QColorDialog, QComboBox, QDoubleSpinBox, QFileDialog,
     QFormLayout, QLabel, QMessageBox, QPushButton, QRubberBand, QToolBar, QVBoxLayout,
-    QWidget,
+    QScrollArea, QWidget,
 )
 import vtk
 from vtk.util.numpy_support import numpy_to_vtk, vtk_to_numpy
@@ -218,16 +218,60 @@ class ImageReliefViewer(viewer.ModelViewer):
     def apply_theme(self):
         for page in (self.settings_panel, self.playback_panel, self.relief_panel):
             page.setObjectName("workspacePage")
-            page.layout().setContentsMargins(10, 10, 10, 10)
-            page.layout().setSpacing(5)
+            page.layout().setContentsMargins(16, 16, 16, 16)
+            page.layout().setSpacing(8)
+            for form in page.findChildren(QFormLayout):
+                form.setHorizontalSpacing(16)
+                form.setVerticalSpacing(8)
+                form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+                form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+        # Group the existing controls without changing their signals or values.
+        fields = self.settings_panel.findChild(QFormLayout)
+        for row, title in ((4, "支撑"), (2, "内部填充"), (0, "模型尺寸")):
+            heading = QLabel(title)
+            heading.setObjectName("sectionHeading")
+            fields.insertRow(row, heading)
+        for label in (self.raw_dimensions, self.platform_status, self.support_summary,
+                      self.source_label, self.crop_status, self.relief_status, self.layer_total):
+            label.setProperty("textRole", "secondary")
+        self.dimensions.setObjectName("modelDimensions")
+        self.thumbnail.setObjectName("imagePreview")
+        self.tabs.setMinimumWidth(304)
+        self.tabs.tabBar().setExpanding(True)
+        for page in (self.settings_panel, self.playback_panel, self.relief_panel):
+            body = QWidget()
+            body.setObjectName("workspacePage")
+            body.setLayout(page.layout())
+            scroll = QScrollArea(page)
+            scroll.setObjectName("parameterScroll")
+            scroll.setWidgetResizable(True)
+            scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+            scroll.setWidget(body)
+            outer = QVBoxLayout(page)
+            outer.setContentsMargins(0, 0, 0, 0)
+            outer.addWidget(scroll)
+        toolbar = self.findChild(QToolBar)
+        toolbar.setIconSize(QSize(16, 16))
+        toolbar.actions()[0].setIcon(QIcon(str(Path(__file__).with_name("ui_icons") / "open.svg")))
+        self.color_mode.setMinimumContentsLength(6)
+        self.color_mode.setSizeAdjustPolicy(QComboBox.SizeAdjustPolicy.AdjustToContents)
         for widget in (self.layer_rail, self.timeline):
             widget.setObjectName("playbackControls")
-        self.layer_rail.setMaximumWidth(78)
+            widget.layout().setContentsMargins(8, 8, 8, 8)
+            widget.layout().setSpacing(8)
+        self.layer_rail.setMinimumWidth(88)
+        self.layer_rail.setMaximumWidth(88)
+        self.layer_number.setMinimumWidth(72)
+        self.layer_number.setStyleSheet(
+            "QSpinBox { padding-right: 16px; }"
+            "QSpinBox::up-button { subcontrol-position: top right; width: 14px; }"
+            "QSpinBox::down-button { subcontrol-position: bottom right; width: 14px; }"
+        )
         for button in (self.generate_button, self.relief_button, self.play_button):
             button.setObjectName("primary")
-        self.renderer.SetBackground(0.075, 0.086, 0.112)
-        self.renderer.SetBackground2(0.17, 0.20, 0.25)
-        self.bed_grid.GetProperty().SetColor(0.26, 0.31, 0.39)
+        self.renderer.SetBackground(0.075, 0.083, 0.10)
+        self.renderer.SetBackground2(0.13, 0.145, 0.17)
+        self.bed_grid.GetProperty().SetColor(0.23, 0.26, 0.30)
         style = Path(__file__).with_name("viewer_dark.qss")
         self.setStyleSheet(style.read_text(encoding="utf-8"))
 
