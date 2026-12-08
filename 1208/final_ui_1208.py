@@ -116,3 +116,6 @@ def install(w):
 
     from p2_polish_1208 import install as install_p2
     install_p2(w)
+
+    from viewport_style_1208 import install as install_viewport
+    install_viewport(w)

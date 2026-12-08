@@ -1,0 +1,463 @@
+{
+  "models": [
+    {
+      "name": "01_plate",
+      "faces": 400,
+      "identical": [
+        "vertices_sha",
+        "faces_sha",
+        "bounds",
+        "volume",
+        "faces",
+        "export_volume",
+        "export_sha",
+        "viewport",
+        "camera"
+      ],
+      "display_geometry_identical": true
+    },
+    {
+      "name": "02_bracket",
+      "faces": 1578,
+      "identical": [
+        "vertices_sha",
+        "faces_sha",
+        "bounds",
+        "volume",
+        "faces",
+        "export_volume",
+        "export_sha",
+        "viewport",
+        "camera"
+      ],
+      "display_geometry_identical": true
+    },
+    {
+      "name": "03_flange",
+      "faces": 3096,
+      "identical": [
+        "vertices_sha",
+        "faces_sha",
+        "bounds",
+        "volume",
+        "faces",
+        "export_volume",
+        "export_sha",
+        "viewport",
+        "camera"
+      ],
+      "display_geometry_identical": true
+    },
+    {
+      "name": "04_shell",
+      "faces": 48,
+      "identical": [
+        "vertices_sha",
+        "faces_sha",
+        "bounds",
+        "volume",
+        "faces",
+        "export_volume",
+        "export_sha",
+        "viewport",
+        "camera"
+      ],
+      "display_geometry_identical": true
+    },
+    {
+      "name": "05_relief",
+      "faces": 159996,
+      "identical": [
+        "vertices_sha",
+        "faces_sha",
+        "bounds",
+        "volume",
+        "faces",
+        "export_volume",
+        "export_sha",
+        "viewport",
+        "camera"
+      ],
+      "display_geometry_identical": true
+    },
+    {
+      "name": "06_dense",
+      "faces": 327680,
+      "identical": [
+        "vertices_sha",
+        "faces_sha",
+        "bounds",
+        "volume",
+        "faces",
+        "export_volume",
+        "export_sha",
+        "viewport",
+        "camera"
+      ],
+      "display_geometry_identical": true
+    }
+  ],
+  "window_camera_checks": {
+    "01_empty": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": 1.0,
+        "parallel": 1
+      }
+    },
+    "02_transform": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "03_boolean": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "04_array": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "view_0": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "view_1": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          0.0,
+          0.0,
+          154.88243743448126
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "view_2": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          0.0,
+          -150.88243743448126,
+          4.0
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "view_3": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          150.88243743448126,
+          0.0,
+          4.0
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "05_slice_settings": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "06_print_preview": {
+      "viewport": [
+        1385,
+        1104
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "07_image_pending": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      }
+    },
+    "08_relief_generated": {
+      "viewport": [
+        1526,
+        1191
+      ],
+      "window": [
+        1440,
+        900
+      ],
+      "camera": {
+        "position": [
+          107.92669270749772,
+          -215.85338541499544,
+          134.51203124899726
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          5.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 70.88723439378913,
+        "parallel": 1
+      }
+    }
+  },
+  "pipeline": {
+    "layers": 27,
+    "segments": 6325,
+    "play_pause": true,
+    "export_volume": 18572.129964586147
+  },
+  "protected_unchanged": [
+    "1208/mesh_tools_1208.py",
+    "1117/image_relief.py",
+    "1117/image_relief_viewer.py",
+    "1110/model_viewer.py",
+    "1027/prusa_support_bridge.py"
+  ]
+}

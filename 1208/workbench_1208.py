@@ -657,6 +657,8 @@ class ModelEditor(BaseEditor):
             self.preview_action.setEnabled(ready or self.sources[self.selected()] is not None)
         self.color_mode.setEnabled(not editing)
         self.color_action.setEnabled(not editing and self.color_mode.currentText()=='单色')
+        if hasattr(self, 'viewport_style'):
+            self.viewport_style.apply()
         self.viewport.update()
 
     def toggle_preview(self):

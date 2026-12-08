@@ -1,0 +1,61 @@
+{
+  "name": "01_plate",
+  "vertices_sha": "c7cb188adb08a4842dc8af07a49ffe4cb5925e0a5b554163541b6f1375eed3c1",
+  "faces_sha": "8f02819f99a1dc69f08a59ac2768968bd143342b41a9908e81cfbdab9173845f",
+  "bounds": [
+    [
+      -30.0,
+      -20.0,
+      0.0
+    ],
+    [
+      30.0,
+      20.0,
+      8.0
+    ]
+  ],
+  "volume": 18572.129964586147,
+  "faces": 400,
+  "export_volume": 18572.129964586147,
+  "export_sha": "9aabbd4daa412f500ca5f46e11f7886033fca345d1bf460fee6b1b95a5668ea7",
+  "viewport": [
+    1526,
+    1191
+  ],
+  "camera": {
+    "position": [
+      59.45600953041736,
+      -118.91201906083472,
+      75.34721143650083
+    ],
+    "focal": [
+      0.0,
+      0.0,
+      4.0
+    ],
+    "up": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "scale": 39.05124837953327,
+    "parallel": 1
+  },
+  "performance": {
+    "none": {
+      "median_ms": 3.3907999750226736,
+      "p95_ms": 5.120429885573684,
+      "requested_samples": 0
+    },
+    "FXAA": {
+      "median_ms": 3.396799904294312,
+      "p95_ms": 4.207564925309271,
+      "requested_samples": 0
+    },
+    "MSAA4": {
+      "median_ms": 3.2359000761061907,
+      "p95_ms": 3.7044401396997273,
+      "requested_samples": 4
+    }
+  }
+}
