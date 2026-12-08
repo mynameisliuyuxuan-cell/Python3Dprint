@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\������\.codex\.chatgpt-projects\g-p-6abb8d1011b481918ea582dd3d5d8c56\check_p2_ui.py", line 26, in <module>
+    assert p.y()+button.size().height()<=w.size().height()-w.statusBar().size().height()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

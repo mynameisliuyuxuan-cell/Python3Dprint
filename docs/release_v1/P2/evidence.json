@@ -1,0 +1,27 @@
+{
+  "baseline_metrics": {
+    "layers": 27,
+    "segments": 6325,
+    "screen_dpr": 1.5,
+    "window": [
+      1440,
+      900
+    ]
+  },
+  "after_metrics": {
+    "layers": 27,
+    "segments": 6325,
+    "screen_dpr": 1.5,
+    "window": [
+      1440,
+      900
+    ]
+  },
+  "protected_unchanged": [
+    "1208/mesh_tools_1208.py",
+    "1117/image_relief.py",
+    "1117/image_relief_viewer.py",
+    "1110/model_viewer.py",
+    "1027/prusa_support_bridge.py"
+  ]
+}

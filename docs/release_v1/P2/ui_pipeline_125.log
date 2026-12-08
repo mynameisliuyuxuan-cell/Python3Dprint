@@ -1,0 +1,1 @@
+{"dpr": 1.25, "checks": [{"request": [1024, 720], "actual": [1024, 720]}, {"request": [1280, 860], "actual": [1280, 860]}, {"request": [1600, 900], "actual": [1600, 900]}, {"pipeline": true, "layers": 27, "segments": 6325}]}

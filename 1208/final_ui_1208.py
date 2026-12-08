@@ -113,3 +113,6 @@ def install(w):
 
     from compact_ui_1208 import install as install_compact
     install_compact(w)
+
+    from p2_polish_1208 import install as install_p2
+    install_p2(w)

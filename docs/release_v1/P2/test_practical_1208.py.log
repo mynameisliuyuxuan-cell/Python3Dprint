@@ -1,0 +1,13 @@
+test_array_gap_and_alignment (__main__.PracticalTests.test_array_gap_and_alignment) ... ok
+test_cutting_and_no_coplanar_surfaces (__main__.PracticalTests.test_cutting_and_no_coplanar_surfaces) ... ok
+test_live_preview_and_stale_generation (__main__.PracticalTests.test_live_preview_and_stale_generation) ... ok
+test_multiple_holes_workflow (__main__.PracticalTests.test_multiple_holes_workflow) ... ok
+test_project_roundtrip (__main__.PracticalTests.test_project_roundtrip) ... ok
+test_shared_slicer_transfer (__main__.PracticalTests.test_shared_slicer_transfer) ... ok
+test_step_unit_and_keyboard (__main__.PracticalTests.test_step_unit_and_keyboard) ... ok
+test_uniform_dimension_position_undo (__main__.PracticalTests.test_uniform_dimension_position_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.717s
+
+OK

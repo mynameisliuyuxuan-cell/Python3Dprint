@@ -1,0 +1,2 @@
+Lucide icons — https://github.com/lucide-icons/lucide
+Original LICENSE included. Only stroke currentColor replaced with #B3BFCC for Qt rendering.
