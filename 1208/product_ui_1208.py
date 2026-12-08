@@ -39,7 +39,8 @@ class ProductUI(QObject):
     def update_context(self):
         w=self.w
         self.ready.setVisible(not any(mesh is not None for mesh in w.sources.values()))
-        name=w.project_path.name if w.project_path else '未命名工程'
+        template=getattr(w,'_template_source',None)
+        name=(template.stem+' · 模板') if template else w.project_path.name if w.project_path else '未命名工程'
         w.setWindowTitle(f'{APP_NAME} · {name}'+(' *' if w.dirty else ''))
 
     def initialize_navigation(self):

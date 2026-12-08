@@ -1,0 +1,19 @@
+test_cancel_geometry_does_not_apply_result (__main__.ExperienceTests.test_cancel_geometry_does_not_apply_result) ... ok
+test_late_slice_is_discarded (__main__.ExperienceTests.test_late_slice_is_discarded) ... ok
+test_missing_recent_is_reported_and_removed (__main__.ExperienceTests.test_missing_recent_is_reported_and_removed) ... ok
+test_modified_geometry_discards_paths_and_blocks_slice (__main__.ExperienceTests.test_modified_geometry_discards_paths_and_blocks_slice) ... ok
+test_new_project_clears_slice_source (__main__.ExperienceTests.test_new_project_clears_slice_source) ... ok
+test_offscreen_window_is_clamped (__main__.ExperienceTests.test_offscreen_window_is_clamped) ... ok
+test_open_mesh_volume_is_not_claimed (__main__.ExperienceTests.test_open_mesh_volume_is_not_claimed) ... ok
+test_recent_limit_order_dedup_clear (__main__.ExperienceTests.test_recent_limit_order_dedup_clear) ... ok
+test_recent_open_and_unsaved_cancel (__main__.ExperienceTests.test_recent_open_and_unsaved_cancel) ... ok
+test_recomputed_result_invalidates_same_revision_slice (__main__.ExperienceTests.test_recomputed_result_invalidates_same_revision_slice) ... ok
+test_settings_restore_preferences_only (__main__.ExperienceTests.test_settings_restore_preferences_only) ... ok
+test_six_templates_and_original_protection (__main__.ExperienceTests.test_six_templates_and_original_protection) ... ok
+test_template_save_as_user_project (__main__.ExperienceTests.test_template_save_as_user_project) ... ok
+test_unsaved_save_cancel_prevents_navigation (__main__.ExperienceTests.test_unsaved_save_cancel_prevents_navigation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 7.653s
+
+OK

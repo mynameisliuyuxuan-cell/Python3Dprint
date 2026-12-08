@@ -1,0 +1,22 @@
+test_circle (test_mesh_1208.GeometryTests.test_circle) ... ok
+test_containment_and_cavity (test_mesh_1208.GeometryTests.test_containment_and_cavity) ... ok
+test_disjoint_and_empty (test_mesh_1208.GeometryTests.test_disjoint_and_empty) ... ok
+test_grid (test_mesh_1208.GeometryTests.test_grid) ... ok
+test_known_volumes (test_mesh_1208.GeometryTests.test_known_volumes) ... ok
+test_reject_bad_inputs (test_mesh_1208.GeometryTests.test_reject_bad_inputs) ... ok
+test_touching (test_mesh_1208.GeometryTests.test_touching) ... ok
+test_transform (test_mesh_1208.GeometryTests.test_transform) ... ok
+test_unicode_export_roundtrip (test_mesh_1208.GeometryTests.test_unicode_export_roundtrip) ... ok
+test_array_gap_and_alignment (test_practical_1208.PracticalTests.test_array_gap_and_alignment) ... ok
+test_cutting_and_no_coplanar_surfaces (test_practical_1208.PracticalTests.test_cutting_and_no_coplanar_surfaces) ... ok
+test_live_preview_and_stale_generation (test_practical_1208.PracticalTests.test_live_preview_and_stale_generation) ... ok
+test_multiple_holes_workflow (test_practical_1208.PracticalTests.test_multiple_holes_workflow) ... ok
+test_project_roundtrip (test_practical_1208.PracticalTests.test_project_roundtrip) ... ok
+test_shared_slicer_transfer (test_practical_1208.PracticalTests.test_shared_slicer_transfer) ... ok
+test_step_unit_and_keyboard (test_practical_1208.PracticalTests.test_step_unit_and_keyboard) ... ok
+test_uniform_dimension_position_undo (test_practical_1208.PracticalTests.test_uniform_dimension_position_undo) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 6.517s
+
+OK

@@ -22,7 +22,7 @@ class ViewportStyle(QObject):
         r.AutomaticLightCreationOff()
         r.RemoveAllLights()
         self.lights = []
-        for position, intensity in (((-1,1,2), .85), ((1,.2,.7), .30), ((0,-1,.4), .16)):
+        for position, intensity in (((-1,1,2), .85), ((1,.2,.7), .12), ((0,-1,.4), .04)):
             light = vtk.vtkLight()
             light.SetLightTypeToCameraLight()
             light.SetPosition(*position)
@@ -42,7 +42,7 @@ class ViewportStyle(QObject):
             cell = grid.GetCell(i)
             a,b = (grid.GetPoint(cell.GetPointId(j)) for j in (0,1))
             coordinate = a[0] if a[0] == b[0] else a[1]
-            colors.InsertNextTuple3(*((59,69,81) if coordinate % 50 == 0 else (39,47,57)))
+            colors.InsertNextTuple3(*((70,82,95) if coordinate % 50 == 0 else (39,47,57)))
         grid.GetCellData().SetScalars(colors)
         w.bed_grid.GetMapper().SetInputData(grid)
         w.bed_grid.GetMapper().SetScalarModeToUseCellData()
@@ -68,13 +68,16 @@ class ViewportStyle(QObject):
         w = self.w
         for key, actor in w.edit_actors.items():
             p = actor.GetProperty(); p.SetColor(*ROLE_COLORS[key])
-            p.SetInterpolationToFlat(); p.SetAmbient(.22); p.SetDiffuse(.75)
+            p.SetInterpolationToFlat(); p.SetAmbient(.12); p.SetDiffuse(.80)
             p.SetSpecular(.08); p.SetSpecularPower(32)
             if p.GetRepresentation() == vtk.VTK_WIREFRAME:
                 p.LightingOff(); p.SetLineWidth(1.5)
             else: p.LightingOn()
+        relief = w.tabs.currentWidget() is not w.edit_panel and getattr(w, 'image_path', None) is not None and w.current_path == w.image_path and w.relief_status.text().startswith('浮雕已生成')
+        for light, intensity in zip(self.lights, (.95,.07,.02) if relief else (.90,.12,.04)):
+            light.SetIntensity(intensity)
         # Inherited actor is used for relief and slice source: preserve LUT/colors.
-        p = w.actor.GetProperty(); p.SetAmbient(.24); p.SetDiffuse(.72)
+        p = w.actor.GetProperty(); p.SetAmbient(.08 if relief else .12); p.SetDiffuse(.86 if relief else .80)
         p.SetSpecular(.04); p.SetSpecularPower(32)
         # Tool silhouettes, coincident topology offsets and preview opacity survive.
         self.empty_guide.SetVisibility(w.tabs.currentWidget() is w.edit_panel

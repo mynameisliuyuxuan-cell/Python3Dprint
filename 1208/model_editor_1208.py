@@ -1,4 +1,4 @@
-from workbench_1208 import ModelEditor, main
+from experience_1208 import ModelEditor, main
 
 if __name__ == '__main__':
     import sys

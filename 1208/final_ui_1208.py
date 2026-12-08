@@ -100,9 +100,10 @@ def install(w):
         elif editing and not any(m is not None for m in w.sources.values()):state='等待载入'
         elif editing and w.result_info.text().startswith(('无法','运算失败')):state='加工失败'
         else:state='待操作'
-        phase.setText(state)
+        phase.setText(w.experience.status_text().split(' · ')[0] if getattr(w,'experience',None) else state)
         revision=getattr(w,'_ui_slice_revision',None)
-        snapshot.setText('切片快照需更新' if revision is not None and revision!=w.revision else '')
+        stale = w.editor_slice_stale() if getattr(w,'experience',None) else revision is not None and revision!=w.revision
+        snapshot.setText('切片模型需更新' if stale else '')
     timer=QTimer(w);timer.setInterval(250);timer.timeout.connect(status);timer.start();status()
     w.final_ui_timer=timer
     for button in (w.use_button,w.save_result_button,w.slice_button):button.setMinimumHeight(32)

@@ -1,0 +1,380 @@
+{
+  "vtk": "9.7.1",
+  "scenes": [
+    {
+      "display_geometry_identical": true,
+      "name": "01_plate",
+      "vertices_sha": "c7cb188adb08a4842dc8af07a49ffe4cb5925e0a5b554163541b6f1375eed3c1",
+      "faces_sha": "8f02819f99a1dc69f08a59ac2768968bd143342b41a9908e81cfbdab9173845f",
+      "bounds": [
+        [
+          -30.0,
+          -20.0,
+          0.0
+        ],
+        [
+          30.0,
+          20.0,
+          8.0
+        ]
+      ],
+      "volume": 18572.129964586147,
+      "faces": 400,
+      "export_volume": 18572.129964586147,
+      "export_sha": "9aabbd4daa412f500ca5f46e11f7886033fca345d1bf460fee6b1b95a5668ea7",
+      "viewport": [
+        1526,
+        1191
+      ],
+      "camera": {
+        "position": [
+          59.45600953041736,
+          -118.91201906083472,
+          75.34721143650083
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          4.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 39.05124837953327,
+        "parallel": 1
+      },
+      "performance": {
+        "none": {
+          "median_ms": 3.0473499791696668,
+          "p95_ms": 3.279314946848899,
+          "requested_samples": 0
+        },
+        "FXAA": {
+          "median_ms": 2.6647000340744853,
+          "p95_ms": 2.9419049387797713,
+          "requested_samples": 0
+        },
+        "MSAA4": {
+          "median_ms": 2.6788502000272274,
+          "p95_ms": 3.018135007005185,
+          "requested_samples": 4
+        }
+      }
+    },
+    {
+      "display_geometry_identical": true,
+      "name": "02_bracket",
+      "vertices_sha": "56180c4de587bf70a1baa7e6e90920f26044b9ca7ad347bd37b793c38ad8cde2",
+      "faces_sha": "baaa68cf7f56426e59217843ff43a0201f6f3addf70feba2883c950320d6710b",
+      "bounds": [
+        [
+          -30.0,
+          -18.0,
+          0.0
+        ],
+        [
+          30.0,
+          18.0,
+          36.0
+        ]
+      ],
+      "volume": 19675.559860313602,
+      "faces": 1578,
+      "export_volume": 19675.559860313602,
+      "export_sha": "f7a2bc7b9e9bc4cd65ee8dd65111ae99bc378761ebab7683457541646c037985",
+      "viewport": [
+        1526,
+        1191
+      ],
+      "camera": {
+        "position": [
+          63.52043216507289,
+          -124.29086433014578,
+          91.97451859808747
+        ],
+        "focal": [
+          0.0,
+          2.75,
+          15.75
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 41.72079817069659,
+        "parallel": 1
+      },
+      "performance": {
+        "none": {
+          "median_ms": 2.6142001152038574,
+          "p95_ms": 2.7505950070917606,
+          "requested_samples": 0
+        },
+        "FXAA": {
+          "median_ms": 2.6160500710830092,
+          "p95_ms": 2.9701499617658556,
+          "requested_samples": 0
+        },
+        "MSAA4": {
+          "median_ms": 2.745150006376207,
+          "p95_ms": 3.4045150503516193,
+          "requested_samples": 4
+        }
+      }
+    },
+    {
+      "display_geometry_identical": true,
+      "name": "03_flange",
+      "vertices_sha": "bebe5fcd7aba8a2a9e1d85acfe7a7712875c9f47381e97657a127b44bdda8dd4",
+      "faces_sha": "8059ff312ae338bf178881030d40bbd4ea62b6d6eb5e4e54d599e6e2efc95a24",
+      "bounds": [
+        [
+          -30.0,
+          -30.0,
+          0.0
+        ],
+        [
+          30.0,
+          30.0,
+          6.0
+        ]
+      ],
+      "volume": 14362.527235420514,
+      "faces": 3096,
+      "export_volume": 14362.527235420514,
+      "export_sha": "e2e24f539996ca2484bc63b8e1b879d3e0bc0e73a892269062a566427d6c39e8",
+      "viewport": [
+        1526,
+        1191
+      ],
+      "camera": {
+        "position": [
+          65.46803280040243,
+          -130.93606560080485,
+          81.56163936048291
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 43.0,
+        "parallel": 1
+      },
+      "performance": {
+        "none": {
+          "median_ms": 2.9076499631628394,
+          "p95_ms": 3.5110149416141208,
+          "requested_samples": 0
+        },
+        "FXAA": {
+          "median_ms": 2.8360000578686595,
+          "p95_ms": 3.109164990019053,
+          "requested_samples": 0
+        },
+        "MSAA4": {
+          "median_ms": 2.6719000888988376,
+          "p95_ms": 3.296739957295358,
+          "requested_samples": 4
+        }
+      }
+    },
+    {
+      "display_geometry_identical": true,
+      "name": "04_shell",
+      "vertices_sha": "75e48b84d7d84b82df848ae52a30834924e74bb1066380e40f0e87e8c8b2a5fa",
+      "faces_sha": "1f0c3de09a36e0a374d8021a2eb4766c8f995b9ada958f03d272c6bee5402b3a",
+      "bounds": [
+        [
+          -35.0,
+          -23.0,
+          0.0
+        ],
+        [
+          35.0,
+          23.0,
+          25.0
+        ]
+      ],
+      "volume": 25028.0,
+      "faces": 48,
+      "export_volume": 25028.0,
+      "export_sha": "c463fc3b08d230891be1173bbe417ff108c6d3c54b94c068943ee7f19ea0583f",
+      "viewport": [
+        1526,
+        1191
+      ],
+      "camera": {
+        "position": [
+          68.62292871248188,
+          -139.74585742496376,
+          94.84751445497827
+        ],
+        "focal": [
+          0.0,
+          -2.5,
+          12.5
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 45.07216435894775,
+        "parallel": 1
+      },
+      "performance": {
+        "none": {
+          "median_ms": 3.1650500604882836,
+          "p95_ms": 3.2383599900640547,
+          "requested_samples": 0
+        },
+        "FXAA": {
+          "median_ms": 2.8704500291496515,
+          "p95_ms": 3.385009954217821,
+          "requested_samples": 0
+        },
+        "MSAA4": {
+          "median_ms": 2.770699909888208,
+          "p95_ms": 3.039890038780868,
+          "requested_samples": 4
+        }
+      }
+    },
+    {
+      "display_geometry_identical": true,
+      "name": "05_relief",
+      "vertices_sha": "673c98986dd7191199d5da46de95d82abbbdc0d428456b125e25816934a3d0f7",
+      "faces_sha": "439fe62b5b828bfc3d31679e811dc984bb89184ffb09cbddababfea3c0d3dfde",
+      "bounds": [
+        [
+          -50.0,
+          -50.0,
+          0.0
+        ],
+        [
+          50.0,
+          50.0,
+          10.0
+        ]
+      ],
+      "volume": 47984.68124260305,
+      "faces": 159996,
+      "export_volume": 47984.68124260305,
+      "export_sha": "9d6e3aa66c7875c9eddd314bed305905b064232566890616259921a5c56f722a",
+      "viewport": [
+        1526,
+        1191
+      ],
+      "camera": {
+        "position": [
+          109.32709760683672,
+          -218.65419521367343,
+          143.69251712820406
+        ],
+        "focal": [
+          0.0,
+          0.0,
+          12.5
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 71.80703308172536,
+        "parallel": 1
+      },
+      "performance": {
+        "none": {
+          "median_ms": 2.6920499512925744,
+          "p95_ms": 3.0679401475936174,
+          "requested_samples": 0
+        },
+        "FXAA": {
+          "median_ms": 2.8586999978870153,
+          "p95_ms": 3.1476799049414694,
+          "requested_samples": 0
+        },
+        "MSAA4": {
+          "median_ms": 3.1703501008450985,
+          "p95_ms": 3.646715043578297,
+          "requested_samples": 4
+        }
+      }
+    },
+    {
+      "display_geometry_identical": true,
+      "name": "06_dense",
+      "vertices_sha": "9e150bfc6fd10e9ba2f7c0a7a2a2c5b5fe4c1ca8681c7c99a716c45440fff382",
+      "faces_sha": "1ea0850f07d69adf2b260b36fc4f98ef0c28a1a61221d8cbca6a0cb5a0064659",
+      "bounds": [
+        [
+          -25.0,
+          -25.0,
+          0.0
+        ],
+        [
+          25.0,
+          25.0,
+          50.0
+        ]
+      ],
+      "volume": 65447.634040418314,
+      "faces": 327680,
+      "export_volume": 65447.634024277766,
+      "export_sha": "342202370b1afeb7d2d563171213dfebd2b4c39aee5e3490f70a55013aa00404",
+      "viewport": [
+        1526,
+        1191
+      ],
+      "camera": {
+        "position": [
+          76.91701858229176,
+          -155.33403716458352,
+          117.3004222987501
+        ],
+        "focal": [
+          0.0,
+          -1.5,
+          25.0
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": 50.51979809935903,
+        "parallel": 1
+      },
+      "performance": {
+        "none": {
+          "median_ms": 2.7908500051125884,
+          "p95_ms": 3.5945798386819656,
+          "requested_samples": 0
+        },
+        "FXAA": {
+          "median_ms": 2.7920498978346586,
+          "p95_ms": 3.142879856750369,
+          "requested_samples": 0
+        },
+        "MSAA4": {
+          "median_ms": 2.9195499373599887,
+          "p95_ms": 3.375349915586412,
+          "requested_samples": 4
+        }
+      }
+    }
+  ],
+  "layers": 27,
+  "segments": 6325,
+  "gpu_memory": "Unavailable: no per-process VRAM query implemented; CPU mesh size is not GPU memory."
+}
