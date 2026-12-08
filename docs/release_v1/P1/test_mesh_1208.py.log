@@ -1,0 +1,14 @@
+test_circle (__main__.GeometryTests.test_circle) ... ok
+test_containment_and_cavity (__main__.GeometryTests.test_containment_and_cavity) ... ok
+test_disjoint_and_empty (__main__.GeometryTests.test_disjoint_and_empty) ... ok
+test_grid (__main__.GeometryTests.test_grid) ... ok
+test_known_volumes (__main__.GeometryTests.test_known_volumes) ... ok
+test_reject_bad_inputs (__main__.GeometryTests.test_reject_bad_inputs) ... ok
+test_touching (__main__.GeometryTests.test_touching) ... ok
+test_transform (__main__.GeometryTests.test_transform) ... ok
+test_unicode_export_roundtrip (__main__.GeometryTests.test_unicode_export_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.034s
+
+OK
