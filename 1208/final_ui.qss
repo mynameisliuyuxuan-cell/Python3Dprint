@@ -1,0 +1,27 @@
+/* Current workbench only: DESIGN.md phase 2. */
+QMainWindow {background:#15181D;}
+QMenuBar,QToolBar {background:#1B1F26;}
+QDockWidget::title {background:#1B1F26;color:#B3BFCC;padding:8px 12px;}
+QWidget#objectsPanel,QWidget#workspacePage,QWidget#playbackControls {background:#22262E;}
+QWidget {color:#E6EBF0;}
+QLabel[textRole="secondary"] {color:#B3BFCC;}
+QLabel#panelHeading {font-size:16px;font-weight:500;color:#E6EBF0;}
+QPushButton,QComboBox,QSpinBox,QDoubleSpinBox,QWidget#numberField {
+ background:#2B323C;border:1px solid #353D48;border-radius:4px;min-height:28px;
+}
+QPushButton#primary {background:#80C7B3;color:#10231D;border-color:#80C7B3;}
+QPushButton#primary:hover {background:#9DD7C6;}
+QPushButton:disabled,QPushButton#primary:disabled {background:#252B34;color:#919EAD;border-color:#353D48;}
+QTabBar::tab {background:#1B1F26;color:#B3BFCC;padding:9px 10px;}
+QTabBar::tab:selected {background:#22262E;color:#E6EBF0;border-bottom:2px solid #80C7B3;}
+QTabBar::tab:disabled {color:#737E8C;}
+QListWidget#objectList {background:#1B1F26;border:1px solid #353D48;}
+QListWidget#objectList::item {padding:10px 8px;border-bottom:1px solid #2B323C;}
+QListWidget#objectList::item:selected {background:#304C45;color:#E6EBF0;}
+QToolButton#booleanChoice {background:#2B323C;border:1px solid #353D48;padding:8px;min-height:24px;}
+QToolButton#booleanChoice:checked {background:#304C45;border-color:#80C7B3;color:#C6F0E4;}
+QToolButton#foldHeading {background:#282E37;border:0;padding:8px;text-align:left;color:#CDD8E2;}
+QScrollArea#parameterScroll,QScrollBar:vertical {background:#22262E;}
+QScrollBar::handle:vertical {background:#4A5665;}
+QStatusBar {background:#1B1F26;color:#B3BFCC;border-top:1px solid #353D48;}
+QStatusBar QLabel {padding:3px 8px;font-size:12px;}

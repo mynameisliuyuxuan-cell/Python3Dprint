@@ -74,6 +74,8 @@ class ModelEditor(BaseEditor):
         ''')
         self.object_list.setFixedHeight(sum(self.object_list.sizeHintForRow(i) for i in range(3))+8)
         self.refresh_editor()
+        from final_ui_1208 import install
+        install(self)
 
     def page(self):
         scroll = QScrollArea()
@@ -561,6 +563,7 @@ class ModelEditor(BaseEditor):
             title = self.names[self.selected()]
         if mesh is not None:
             self.display_mesh(geometry.to_vtk(mesh),HERE/'未保存的加工结果.stl',y_up=False)
+            self._ui_slice_revision = self.revision
             self.statusBar().showMessage(f'{title} 已送入切片 · 保持尺寸、整体居中落地')
 
     def array_options_changed(self,*_):
