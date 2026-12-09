@@ -1,0 +1,8 @@
+test_color_access_stays_in_relief_and_updates_real_mapper (__main__.WorkspaceUITests.test_color_access_stays_in_relief_and_updates_real_mapper) ... ok
+test_color_controls_visible_at_small_window_and_shared_with_settings (__main__.WorkspaceUITests.test_color_controls_visible_at_small_window_and_shared_with_settings) ... ok
+test_left_model_shortcuts_do_not_leave_nonediting_workspace (__main__.WorkspaceUITests.test_left_model_shortcuts_do_not_leave_nonediting_workspace) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.755s
+
+OK

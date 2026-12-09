@@ -1,0 +1,5 @@
+Frozen acceptance full PID 8036
+{"mode": "full", "executable": "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\LayerLab.exe", "pid": 8036, "exit_code": 0, "elapsed": 10.249126200000319, "working_directory": "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z", "path_sanitized": true, "process_exited": true, "passed": true, "independent_imports": true, "remaining_children": [], "process_probe_exit": 0}
+Frozen acceptance no_prusa PID 8692
+{"mode": "no_prusa", "executable": "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\LayerLab.exe", "pid": 8692, "exit_code": 0, "elapsed": 7.55082869999751, "working_directory": "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z", "path_sanitized": true, "process_exited": true, "passed": true, "independent_imports": true, "remaining_children": [], "process_probe_exit": 0}
+Both frozen modes passed from: D:\Temp\LayerLab 独立验收 空格 dbg_uf3z

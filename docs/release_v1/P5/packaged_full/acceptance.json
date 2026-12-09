@@ -1,14 +1,14 @@
 {
   "frozen": true,
-  "executable": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\LayerLab.exe",
+  "executable": "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\LayerLab.exe",
   "sys_path": [
-    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\app\\1117",
-    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\app\\1208",
-    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\base_library.zip",
-    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal\\python3.14\\lib-dynload",
-    "D:\\Temp\\LayerLab 独立验收 空格 99_60doa\\LayerLab\\_internal"
+    "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\_internal\\app\\1117",
+    "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\_internal\\app\\1208",
+    "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\_internal\\base_library.zip",
+    "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\_internal\\python3.14\\lib-dynload",
+    "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z\\LayerLab\\_internal"
   ],
-  "cwd": "D:\\Temp\\LayerLab 独立验收 空格 99_60doa",
+  "cwd": "D:\\Temp\\LayerLab 独立验收 空格 dbg_uf3z",
   "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
   "checks": {
     "startup_without_ai": true,
@@ -37,6 +37,7 @@
       "layers": 27,
       "segments": 6325
     },
+    "relief_palette_and_toolbar_regression": true,
     "gray_relief_without_ai": true,
     "photo_depth_explicitly_unavailable": true,
     "settings_and_template_protection": true

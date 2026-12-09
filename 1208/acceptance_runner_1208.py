@@ -88,6 +88,19 @@ def main():
             values=np.tile(np.linspace(0,255,64,dtype=np.uint8),(64,1));ok,png=cv2.imencode('.png',values);assert ok
             image=out/'灰度 高度图.png';image.write_bytes(png.tobytes());w.load_image(image);w.mode.setCurrentIndex(1)
             w.generate_relief();w.relief_future.result(timeout=60);w.finish_relief();assert w.mapper.GetInput().GetNumberOfPolys()==159996
+            w.tabs.setCurrentWidget(w.relief_panel)
+            for name,palette in (('relief_terrain','地形渐变'),('relief_blue_orange','蓝橙渐变')):
+                assert w.color_mode.findText(palette)>=0
+                w.color_mode.setCurrentText(palette)
+                assert w.model_color_controls.isVisible() and w.mapper.GetScalarVisibility()
+                assert w.tabs.currentWidget() is w.relief_panel
+                screenshot(name)
+            from PyQt6.QtWidgets import QToolBar
+            quick=next(b for b in w.findChildren(QToolBar) if b.windowTitle()=='常用工具')
+            for action in quick.actions():
+                if action.text() in ('移','转','缩','阵'):
+                    assert not action.isEnabled();action.trigger();assert w.tabs.currentWidget() is w.relief_panel
+            report['checks']['relief_palette_and_toolbar_regression']=True
             screenshot('relief');report['checks']['gray_relief_without_ai']=True
             if getattr(sys,'frozen',False):
                 w.mode.setCurrentIndex(0)

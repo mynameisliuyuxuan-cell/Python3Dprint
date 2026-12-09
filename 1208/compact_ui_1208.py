@@ -1,6 +1,6 @@
 """Single-inspector layout adapted from the user's reference image."""
 from PyQt6.QtCore import Qt,QTimer
-from PyQt6.QtWidgets import QToolBar,QToolButton,QButtonGroup,QLabel,QHBoxLayout,QPushButton
+from PyQt6.QtWidgets import QToolBar,QToolButton,QButtonGroup,QLabel,QHBoxLayout,QPushButton,QWidget
 
 
 def install(w):
@@ -40,11 +40,20 @@ def install(w):
         if action.text() in ('导出 STL','重置视角'):taskbar.addAction(action)
     taskbar.addWidget(w.product_ui.camera_choice)
     w.product_ui.camera_choice.show()
-    # Former toolbar-only controls remain accessible in their relevant workspace.
-    row=QHBoxLayout();row.addWidget(QLabel('模型配色'));row.addWidget(w.color_mode,1)
-    w.color_mode.show()
-    color=QPushButton('自选颜色');color.clicked.connect(w.color_action.trigger);row.addWidget(color)
-    w.settings_panel.findChild(__import__('PyQt6.QtWidgets',fromlist=['QVBoxLayout']).QVBoxLayout).addLayout(row)
+    # Keep one canonical color selector and move its presentation with the model view.
+    # A single widget retains the existing palette signals and user preferences.
+    color_panel=QWidget(w.tabs);color_panel.setObjectName('modelColorControls')
+    row=QHBoxLayout(color_panel);row.setContentsMargins(12,6,12,6);row.setSpacing(6)
+    row.addWidget(QLabel('模型配色'));row.addWidget(w.color_mode,1);w.color_mode.show()
+    color=QPushButton('选颜色');color.clicked.connect(w.color_action.trigger);row.addWidget(color)
+    w.model_color_controls=color_panel;w.model_color_button=color
+    def place_color_controls(*_):
+        page=w.tabs.currentWidget()
+        if page in (w.relief_panel,w.settings_panel):
+            page.layout().insertWidget(0,color_panel);color_panel.show()
+        else:color_panel.hide()
+    w.tabs.currentChanged.connect(place_color_controls)
+    place_color_controls()
     import_image=QPushButton('导入图片');import_image.clicked.connect(w.image_action.trigger)
     w.relief_panel.layout().insertWidget(0,import_image)
     viewmenu=w.menuBar().actions()[1].menu()
@@ -56,6 +65,7 @@ def install(w):
     for text,tip,tab,mode in (('移','位置参数',0,0),('转','旋转参数',0,1),('缩','缩放参数',0,2),('阵','阵列参数',2,None)):
         action=quick.addAction(text);action.setToolTip(tip+'（打开参数，不直接拖动几何）')
         def select(checked=False,t=tab,m=mode):
+            if w.tabs.currentWidget() is not w.edit_panel:return
             go(w.edit_panel,t)
             if m is not None:w.transform_mode.setCurrentIndex(m)
         action.triggered.connect(select)
@@ -72,11 +82,20 @@ def install(w):
         if action.text() in symbols:action.setIcon(line_icon(symbols[action.text()]))
     quick.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonIconOnly)
     w.inspector.tabBar().hide()
-    def sync():
+    def sync(*_):
         for button,page,tab in buttons:
             button.setEnabled(w.tabs.isTabEnabled(w.tabs.indexOf(page)))
             button.setChecked(w.tabs.currentWidget() is page and (tab is None or w.inspector.currentIndex()==tab))
         color.setEnabled(w.color_action.isEnabled())
+        editing=w.tabs.currentWidget() is w.edit_panel
+        for action in quick.actions():
+            if action.text() in ('移','转','缩','阵'):
+                action.setEnabled(editing)
+                action.setToolTip({'移':'位置参数','转':'旋转参数','缩':'缩放参数','阵':'阵列参数'}[action.text()]+
+                    ('（模型加工）' if editing else '（仅模型加工；观察当前模型请用鼠标拖动、滚轮或顶部视角）'))
+            elif action.text()=='撤销':action.setEnabled(editing and w.undo_button.isEnabled())
+            elif action.text()=='重做':action.setEnabled(editing and w.redo_button.isEnabled())
+    w.tabs.currentChanged.connect(sync)
     timer=QTimer(w);timer.setInterval(180);timer.timeout.connect(sync);timer.start();sync()
     w.compact_ui_timer=timer
     w.tabs.setMinimumWidth(368)
