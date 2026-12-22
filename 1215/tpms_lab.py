@@ -45,8 +45,10 @@ def prepare(*args,art=False,diameter=1,target=1500,iterations=0,cancel=None):
 
 
 class Lab(QMainWindow):
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        if parent is not None:
+            self.setWindowFlags(Qt.WindowType.Widget)
         self.setWindowTitle('1215    /    TPMS   三周期极小曲面实验室')
         self.resize(1320,840)
         self.pool = ThreadPoolExecutor(1)

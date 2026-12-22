@@ -47,8 +47,10 @@ def batch(opt):
 from painting import PaintTools,Curve,guide
 
 class Studio(PaintTools,QMainWindow):
-    def __init__(self):
-        super().__init__()
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        if parent is not None:
+            self.setWindowFlags(Qt.WindowType.Widget)
         self.setWindowTitle('1222   /   梯度多孔结构实验室')
         self.resize(1360,860)
         self.pool = ThreadPoolExecutor(1)

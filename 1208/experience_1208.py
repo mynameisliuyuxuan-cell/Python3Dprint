@@ -228,8 +228,10 @@ class ModelEditor(Workbench):
         if self.confirm_discard():return self.load_project(Path(path))
         return False
     def load_project(self,path):
+        if self.porous_busy():return False
         revision=self.revision;super().load_project(Path(path))
         if self.revision==revision:return False
+        if hasattr(self,"workspace"):self.workspace.discard_sessions()
         if self.editor_slice_stale():self.invalidate_support()
         self._preview_outdated=False
         if template_path(path):
@@ -327,14 +329,22 @@ class ModelEditor(Workbench):
         if self.relief_future is None:return
         super().finish_relief()
         self.viewport_style.apply();self.viewport.update()
+    def porous_busy(self):
+        if hasattr(self,"workspace") and self.workspace.busy():
+            self.statusBar().showMessage("多孔计算正在运行，请完成或取消该任务后再操作",5000);return True
+        return False
     def new_project(self):
+        if self.porous_busy():return
         revision=self.revision;super().new_project()
         if self.revision!=revision:
+            if hasattr(self,"workspace"):self.workspace.discard_sessions()
             self.invalidate_support();self._slice_origin=None;self._slice_revision=None;self._ui_slice_revision=None;self._slice_state='waiting'
             self._template_source=None;self.current_path=None;self.mapper.SetInputData(None);self.actor.VisibilityOff()
             self._preview_outdated=False;self.tabs.setCurrentWidget(self.edit_panel);self.update_visibility()
     def closeEvent(self,event):
+        if self.porous_busy():event.ignore();return
         visible=self.isVisible();super().closeEvent(event)
+        if event.isAccepted() and hasattr(self,"workspace"):self.workspace.discard_sessions(closing=True)
         if event.isAccepted() and visible and self.experience:self.experience.save_preferences()
 
 def main():

@@ -19,13 +19,22 @@ def poly(mesh):
     p.SetPolys(cells)
     return p
 
+class WorkspaceMesh:
+    """A detached world-space snapshot, not a path or a shared mutable editor mesh."""
+    def __init__(self, name, mesh):
+        self.name = name
+        self.mesh = tm.Trimesh(mesh.vertices.copy(), mesh.faces.copy(), process=False)
+        self.center = self.mesh.bounds.mean(axis=0).copy()
+
+
 def load_model(path):
-    m = tm.load_mesh(path)
+    internal = isinstance(path, WorkspaceMesh)
+    m = path.mesh.copy() if internal else tm.load_mesh(path)
     m.merge_vertices(merge_tex=True, merge_norm=True)
     m.fix_normals(multibody=True)
     if not m.is_volume or not np.isfinite(m.vertices).all():
         raise ValueError('需要封闭、朝向一致且体积为正的实体，请检查破面。')
-    if Path(path).resolve() == CAT:
+    if not internal and Path(path).resolve() == CAT:
         m.apply_transform(tm.transformations.rotation_matrix(np.pi/2,[1,0,0]))
     return m
 

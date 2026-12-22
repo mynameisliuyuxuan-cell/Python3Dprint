@@ -1,7 +1,7 @@
 """Bridge between the workbench and the two standalone implicit-model labs."""
 import sys
 from pathlib import Path
-from tempfile import TemporaryDirectory
+from unified_workspace_1208 import UnifiedWorkspace
 
 import trimesh
 from PyQt6.QtCore import Qt, QTimer
@@ -24,7 +24,8 @@ def install(w):
     before = next((a for a in bar.actions() if '切片' in a.text() or
                    '切片' in getattr(bar.widgetForAction(a), 'text', lambda: '')()), None)
     bar.insertWidget(before, button)
-    w.open_porous = lambda graded: launch(w, graded)
+    w.workspace = UnifiedWorkspace(w, lambda graded: launch(w, graded))
+    w.open_porous = lambda graded: w.workspace.activate(2 if graded else 1)
     for flag, label in enumerate(['周期结构与镂空设计', '梯度设计与双结构过渡']):
         menu.addAction(label, lambda checked=False, g=flag: w.open_porous(g))
 
@@ -43,24 +44,10 @@ def launch(owner, graded):
         QMessageBox.warning(owner, '多孔结构组件缺失', str(error))
         return
 
-    class Workspace(Base):
-        def closeEvent(self, event):
-            if self.job is not None:
-                event.ignore()
-                self.hint.setText('请等待任务结束后关闭')
-                return
-            self.sync_timer.stop()
-            super().closeEvent(event)
-            if event.isAccepted():
-                self.temp.cleanup()
-
-    lab = Workspace()
-    lab.temp = TemporaryDirectory(prefix='LayerLab ')
+    lab = Base(owner.workspace.stack)
     title = '梯度设计' if graded else '周期结构'
     lab.setWindowTitle('层构 LayerLab  /  ' + title)
     lab.setWindowIcon(owner.windowIcon())
-    lab.setWindowModality(Qt.WindowModality.ApplicationModal)
-    lab.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
     lab.setStyleSheet((HERE/'porous.qss').read_text(encoding='utf8'))
     bar = lab.addToolBar('工作台交互')
     bar.setMovable(False)
@@ -101,16 +88,18 @@ def launch(owner, graded):
             if mesh is None or not mesh.is_volume:
                 QMessageBox.information(lab, '无法读取外形', '请先在工作台准备对应的封闭实体。')
                 return
-            path = Path(lab.temp.name)/(source.currentText()+'.stl')
-            path.write_bytes(mesh.export(file_type='stl'))
+            from fields import WorkspaceMesh
+            path = WorkspaceMesh(source.currentText(), mesh)
+            lab.input_revision = owner.revision
             if graded:
-                lab.file = str(path)
+                lab.file = path
                 lab.openfile.setText(path.name)
                 lab.shape.setCurrentIndex(3)
                 lab.clear(reset=True)
                 lab.compare.setCurrentIndex(0)
                 lab.run()
             else:
+                if isinstance(lab.path, WorkspaceMesh): lab.lengths.pop(lab.path, None)
                 lab.path = path
                 lab.lengths[path] = float(max(mesh.extents))
                 lab.shape.setCurrentIndex(2)
@@ -126,28 +115,46 @@ def launch(owner, graded):
             return None
         return lab.rows[-1] if graded else lab.rows[lab.pick.currentIndex()][1]
 
+    def current_input():
+        if graded:
+            return lab.file if lab.shape.currentIndex()==3 else None
+        return lab.path if lab.shape.currentIndex()==2 else None
+
+    def is_stale():
+        from fields import WorkspaceMesh
+        return isinstance(current_input(), WorkspaceMesh) and lab.input_revision != owner.revision
+
     def sync():
         m = result()
+        stale = is_stale()
         busy = lab.job is not None
         take.setEnabled(not busy and owner.edit_future is None)
-        send.setEnabled(m is not None and m.is_volume and owner.edit_future is None
+        send.setEnabled(not stale and m is not None and m.is_volume and owner.edit_future is None
                         and owner.future is None and owner.relief_future is None)
-        lab.hint.setText('计算中…' if busy else '请重新生成' if m is None else
+        lab.hint.setText('输入已变化：重新读取外形' if stale else '计算中…' if busy else '请重新生成' if m is None else
                          '仅供观察 · 非封闭实体' if not m.is_volume else
                          f'封闭实体  ·  {len(m.faces):,} 面')
 
     def transfer():
         m = result()
-        if m is None or not m.is_volume:
+        if m is None or not m.is_volume or is_stale():
             return
         if any(task is not None for task in (owner.edit_future, owner.future, owner.relief_future)):
             return
         i = target.currentIndex()
         try:
             mesh = trimesh.Trimesh(m.vertices.copy(), m.faces.copy(), process=False)
+            from fields import WorkspaceMesh
+            inp = current_input()
+            if graded and isinstance(inp, WorkspaceMesh):
+                # Graded solver uses box-centered coordinates; restore the source world frame.
+                mesh.apply_translation(inp.center)
             if not mesh.is_volume:
                 raise ValueError('实体检查失败，请调整采样或壁厚后重新生成。')
+            # Never render to an invisible/detached QVTK native window.
             if i == 2:
+                owner.workspace.activate(0)
+                owner.render_window.MakeCurrent()
                 owner.display_mesh(geometry.to_vtk(mesh), HERE/(title+'.stl'), y_up=False)
                 owner.tabs.setCurrentWidget(owner.settings_panel)
             else:
@@ -157,10 +164,9 @@ def launch(owner, graded):
                         QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                         QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
                     return
+                owner.workspace.activate(0)
+                owner.render_window.MakeCurrent()
                 owner.set_source(key, mesh, title)
-            lab.close()
-            owner.raise_()
-            owner.activateWindow()
         except Exception as e:
             QMessageBox.warning(lab, '传递失败', str(e))
 
@@ -171,9 +177,4 @@ def launch(owner, graded):
     lab.sync_timer.timeout.connect(sync)
     lab.sync_timer.start(200)
     sync()
-    owner.porous_window = lab
-    area = owner.screen().availableGeometry()
-    lab.resize(min(area.width(), 1440), min(area.height()-50, 900))
-    lab.move(area.center()-lab.rect().center())
-    lab.show()
     return lab

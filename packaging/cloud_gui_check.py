@@ -1,0 +1,35 @@
+"""Run the unmodified app entry or unittest using real EGL on headless Linux only.
+
+QVTK's normal Qt binding passes winId() to SetWindowInfo(). With Qt 'offscreen'
+that ID is a placeholder, not a native window: don't attach EGL to that ID.
+All actors, calculations, transfers, OpenGL rendering and QApplication remain real.
+Usage: python packaging/cloud_gui_check.py main.py --acceptance-dir OUT --no-prusa
+       python packaging/cloud_gui_check.py unittest discover -s 1208 -p 'test_*.py' -v
+"""
+import os, sys, runpy
+from pathlib import Path
+if sys.platform != 'linux' or not os.environ.get('QT_QPA_PLATFORM','').startswith('offscreen'):
+    raise SystemExit("Only for an explicitly configured offscreen Linux environment.")
+os.environ.setdefault("EGL_PLATFORM","surfaceless")
+os.environ.setdefault("LIBGL_ALWAYS_SOFTWARE","1")
+import vtk
+from vtkmodules.qt import QVTKRenderWindowInteractor as bridge
+
+class OffscreenWindow(vtk.vtkEGLRenderWindow):
+    def __init__(self):
+        super().__init__()
+        self.SetOffScreenRendering(1)
+    def SetWindowInfo(self, placeholder):
+        # No physical window exists in Qt's offscreen platform.
+        return
+
+bridge.vtkRenderWindow=OffscreenWindow
+entry=sys.argv.pop(1)
+root=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(root))
+if entry=="main.py":
+    runpy.run_path(str(root / entry),run_name="__main__")
+elif entry=="unittest":
+    runpy.run_module("unittest",run_name="__main__")
+else:
+    raise SystemExit("Expected main.py or unittest.")

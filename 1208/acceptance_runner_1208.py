@@ -128,9 +128,10 @@ def main():
                 filt.Update()
                 x,y,_=filt.GetOutput().GetDimensions()
                 pixels=np.flipud(vtk_to_numpy(filt.GetOutput().GetPointData().GetScalars()).reshape(y,x,3)).copy()
-                shot=lab.grab()
+                assert lab.window() is w and QApplication.activeModalWidget() is None
+                shot=w.grab()
                 painter=QPainter(shot)
-                painter.drawImage(QRect(view.mapTo(lab,QPoint()),view.size()),QImage(pixels.data,x,y,pixels.strides[0],QImage.Format.Format_RGB888))
+                painter.drawImage(QRect(view.mapTo(w,QPoint()),view.size()),QImage(pixels.data,x,y,pixels.strides[0],QImage.Format.Format_RGB888))
                 painter.end()
                 assert shot.save(str(out/(name+'.png')))
             w.set_source('A',trimesh.creation.box([36,24,24]),'测试体')

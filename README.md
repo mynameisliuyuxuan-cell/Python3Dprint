@@ -8,6 +8,8 @@ Python 与 3D 打印课程期末项目。将 STL 加工、图片浮雕、外部�
 
 ![实际 Windows 软件：安装板布尔加工](docs/release_v1/P5/packaged_full/boolean.png)
 
+**统一工作区源码候选：** 模型与切片、周期多孔、梯度多孔现在可在一个主窗口内切换。下面展示的是旧 Windows 稳定包，**不是新版截图或安装包**。见 [改版说明与回滚](docs/unified-workspace.md)。
+
 ## 功能范围
 
 - 导入、导出 STL，工程保存与回读；保留毫米坐标和原始文件。
