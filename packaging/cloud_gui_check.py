@@ -29,6 +29,8 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
 if entry=="main.py":
     runpy.run_path(str(root / entry),run_name="__main__")
+elif entry=="layout":
+    runpy.run_path(str(root / "packaging/workspace_layout_qa.py"),run_name="__main__")
 elif entry=="unittest":
     try:
         runpy.run_module("unittest",run_name="__main__")

@@ -4,8 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PyQt6.QtWidgets import (QApplication,QMainWindow,QWidget,QHBoxLayout,QVBoxLayout,
     QLabel,QPushButton,QComboBox,QFormLayout,QDoubleSpinBox,QSlider,QFileDialog,
-    QMessageBox,QScrollArea,QCheckBox)
-from PyQt6.QtCore import Qt,QTimer
+    QMessageBox,QScrollArea,QCheckBox,QTabWidget)
+from PyQt6.QtCore import Qt,QTimer,QEvent
 from vtkmodules.qt.QVTKRenderWindowInteractor import QVTKRenderWindowInteractor
 import vtk
 import trimesh as tm
@@ -47,7 +47,8 @@ def prepare(*args,art=False,diameter=1,target=1500,iterations=0,cancel=None):
 class Lab(QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
-        if parent is not None:
+        self.embedded = parent is not None
+        if self.embedded:
             self.setWindowFlags(Qt.WindowType.Widget)
         self.setWindowTitle('1215    /    TPMS   三周期极小曲面实验室')
         self.resize(1320,840)
@@ -57,6 +58,9 @@ class Lab(QMainWindow):
         center = QWidget()
         self.setCentralWidget(center)
         layout = QHBoxLayout(center)
+        if self.embedded:
+            layout.setContentsMargins(8,6,8,8)
+            layout.setSpacing(10)
         self.view = QVTKRenderWindowInteractor(center)
         layout.addWidget(self.view,1)
         self.win = self.view.GetRenderWindow()
@@ -64,27 +68,84 @@ class Lab(QMainWindow):
         self.view.SetInteractorStyle(vtk.vtkInteractorStyleTrackballCamera())
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        scroll.setFixedWidth(316)
-        layout.addWidget(scroll)
+        observer = None
+        if self.embedded:
+            right = QWidget()
+            right.setFixedWidth(326)
+            layout.addWidget(right)
+            side = QVBoxLayout(right)
+            side.setContentsMargins(0,0,0,0)
+            side.setSpacing(8)
+            tabs = QTabWidget()
+            tabs.setObjectName('inspectorTabs')
+            side.addWidget(tabs,1)
+            tabs.addTab(scroll,'结构参数')
+            view_scroll = QScrollArea()
+            view_scroll.setWidgetResizable(True)
+            view_panel = QWidget()
+            view_scroll.setWidget(view_panel)
+            tabs.addTab(view_scroll,'观察与输出')
+            observer = QVBoxLayout(view_panel)
+            observer.setContentsMargins(10,8,10,10)
+            observer.setSpacing(8)
+        else:
+            scroll.setFixedWidth(316)
+            layout.addWidget(scroll)
         panel = QWidget()
         scroll.setWidget(panel)
         box = QVBoxLayout(panel)
-        title = QLabel('TPMS    /    结构实验')
-        title.setStyleSheet('font-size:20px;font-weight:600;color:#8ed6c1')
+        if self.embedded:
+            box.setContentsMargins(10,8,10,10)
+            box.setSpacing(8)
+        else:
+            side = box
+        title = QLabel('结构预设' if self.embedded else 'TPMS    /    结构实验')
+        if self.embedded:
+            title.setObjectName('inspectorHeading')
+        else:
+            title.setStyleSheet('font-size:20px;font-weight:600;color:#8ed6c1')
         box.addWidget(title)
         self.demo = QPushButton('演示 · 柱状与薄壁对比')
         self.demo.clicked.connect(self.example)
-        box.addWidget(self.demo)
+        if not self.embedded:
+            box.addWidget(self.demo)
         self.spin_demo = QPushButton('旋节型 · 随机多孔对比')
         self.spin_demo.clicked.connect(self.spinodal)
-        box.addWidget(self.spin_demo)
+        if not self.embedded:
+            box.addWidget(self.spin_demo)
         self.art_demo = QPushButton('蜂窝雕塑 · P 型单胞')
         self.art_demo.clicked.connect(self.gallery)
-        box.addWidget(self.art_demo)
+        if self.embedded:
+            self.preset_bar = QWidget(panel)
+            preset_layout = QHBoxLayout(self.preset_bar)
+            preset_layout.setContentsMargins(0,0,0,0)
+            preset_layout.setSpacing(6)
+            selection = QComboBox()
+            selection.addItems(['柱状 / 薄壁对比','随机旋节型','蜂窝 P 型单胞'])
+            selection.setToolTip('选择示例并应用，将替换当前参数。')
+            preset_layout.addWidget(selection,1)
+            apply = QPushButton('应用')
+            apply.clicked.connect(lambda _: (self.demo,self.spin_demo,self.art_demo)[selection.currentIndex()].click())
+            preset_layout.addWidget(apply)
+            box.addWidget(self.preset_bar)
+        else:
+            box.addWidget(self.art_demo)
         self.params = QWidget()
         box.addWidget(self.params)
         form = QFormLayout(self.params)
         form.setContentsMargins(0,6,0,6)
+        if self.embedded:
+            form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+            form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+            form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+            form.setVerticalSpacing(5)
+            form.setHorizontalSpacing(10)
+        def heading(label):
+            if self.embedded:
+                h = QLabel(label)
+                h.setObjectName('inspectorHeading')
+                form.addRow(h)
+                return h
         def combo(label,items):
             widget = QComboBox()
             widget.addItems(items)
@@ -101,6 +162,7 @@ class Lab(QMainWindow):
             form.addRow(label,w)
             w.valueChanged.connect(self.dirty)
             return w
+        heading('01   结构与范围')
         self.mode = combo('显示',['六种结构对比','单个结构','左右 · 柱状与薄壁','零厚度曲面 F = 0','镂空雕塑 · 预览'])
         self.shape = combo('裁剪范围',['立方体','折纸猫 · 1027','导入 STL / OBJ'])
         self.open = QPushButton('选择模型文件…')
@@ -111,6 +173,29 @@ class Lab(QMainWindow):
         self.scale.toggled.connect(self.dirty)
         self.size = number('长边',48,.1,5000,.1,' mm')
         self.kind = combo('曲面',KINDS)
+        self.form = form
+        self.wall = combo('实体化',['柱状 · 单侧','壁状 · 双侧'])
+        self.count = number('长边周期数',3,1,30,1)
+        self.unit = number('单元尺寸',16,.01,5000,.1,' mm')
+        self.unit.editingFinished.connect(self.from_unit)
+        self.unit.setToolTip('输入后按回车，按最近整数周期数重算')
+        heading('02   壁厚与阈值')
+        self.low = number('底部阈值',.32,-1,1,.02)
+        self.gradient = QCheckBox('沿 Z 渐变阈值')
+        self.gradient.toggled.connect(self.dirty)
+        form.addRow(self.gradient)
+        self.high = number('顶部阈值',.55,-1,1,.02)
+        self.shell = number('保留外壳',0,0,12,.2,' mm')
+        self.mm = QCheckBox('壁状使用近似物理壁厚')
+        form.addRow(self.mm)
+        self.mm.toggled.connect(self.dirty)
+        self.bottom = number('底部壁厚',.4,.01,20,.05,' mm')
+        self.top = number('顶部壁厚',.6,.01,20,.05,' mm')
+        heading('03   网格精度')
+        self.quality = combo('采样',['自动 · 预览','自动 · 精细','手动'])
+        self.res = number('长边采样格数',80,40,600,8)
+        self.res.setDecimals(0)
+        heading('04   补充工具')
         self.diameter = number('圆杆直径',1,.05,10,.05,' mm')
         self.density = number('网格目标面数',1500,300,8000,100)
         self.density.setDecimals(0)
@@ -121,43 +206,34 @@ class Lab(QMainWindow):
         self.reseed = QPushButton('换种子并生成')
         self.reseed.clicked.connect(self.shuffle)
         form.addRow(self.reseed)
-        self.form = form
-        self.wall = combo('实体化',['柱状 · 单侧','壁状 · 双侧'])
-        self.count = number('长边周期数',3,1,30,1)
-        self.res = number('长边采样格数',80,40,600,8)
-        self.res.setDecimals(0)
-        self.low = number('底部阈值',.32,-1,1,.02)
-        self.gradient = QCheckBox('沿 Z 渐变阈值')
-        self.gradient.toggled.connect(self.dirty)
-        form.addRow(self.gradient)
-        self.high = number('顶部阈值',.55,-1,1,.02)
-        self.shell = number('保留外壳',0,0,12,.2,' mm')
-        self.unit = number('单元尺寸',16,.01,5000,.1,' mm')
-        self.unit.editingFinished.connect(self.from_unit)
-        self.unit.setToolTip('输入后按回车，按最近整数周期数重算')
-        self.quality = combo('采样',['自动 · 预览','自动 · 精细','手动'])
-        self.mm = QCheckBox('壁状使用近似物理壁厚')
-        form.addRow(self.mm)
-        self.mm.toggled.connect(self.dirty)
-        self.bottom = number('底部壁厚',.4,.01,20,.05,' mm')
-        self.top = number('顶部壁厚',.6,.01,20,.05,' mm')
         self.cell = QPushButton('取当前周期尺寸 · 生成单胞')
         self.cell.clicked.connect(self.single_cell)
         form.addRow(self.cell)
         self.plan = QLabel()
         self.plan.setWordWrap(True)
-        box.addWidget(self.plan)
+        self.plan.setObjectName('inspectorEstimate')
+        side.addWidget(self.plan)
         self.cancel = QPushButton('取消计算')
         self.cancel.clicked.connect(lambda: self.stop.set())
         self.cancel.hide()
-        box.addWidget(self.cancel)
+        side.addWidget(self.cancel)
         self.run = QPushButton('生成结构')
         self.run.setObjectName('primary')
         self.run.clicked.connect(self.generate)
-        box.addWidget(self.run)
+        side.addWidget(self.run)
         self.status = QLabel()
         self.status.setWordWrap(True)
-        box.addWidget(self.status)
+        self.status.setObjectName('inspectorStatus')
+        side.addWidget(self.status)
+        if self.embedded:
+            box.addStretch()
+            box = observer
+            heading_view = QLabel('剖切与测量')
+            heading_view.setObjectName('inspectorHeading')
+            box.addWidget(heading_view)
+            self.status.setMinimumHeight(48)
+            self.run.setMinimumHeight(34)
+            self.run.setToolTip('生成或更新当前结构，计算完成后可导出或送回工作台。')
         self.spin = QCheckBox('同步自动旋转')
         self.spin.setChecked(True)
         box.addWidget(self.spin)
@@ -181,6 +257,10 @@ class Lab(QMainWindow):
         reset = QPushButton('重置视角')
         reset.clicked.connect(self.reset)
         box.addWidget(reset)
+        if self.embedded:
+            output_heading = QLabel('结果与导出')
+            output_heading.setObjectName('inspectorHeading')
+            box.addWidget(output_heading)
         self.pick = QComboBox()
         self.pick.currentIndexChanged.connect(self.stats)
         box.addWidget(self.pick)
@@ -206,6 +286,21 @@ class Lab(QMainWindow):
         else:
             self.generate()
         self.timer.start(40)
+        if self.embedded:
+            self.view.installEventFilter(self)
+
+    def eventFilter(self,obj,event):
+        if self.embedded and obj is self.view and event.type()==QEvent.Type.Resize and self.rows:
+            before, after = event.oldSize(), event.size()
+            if before.width()>0 and before.height()>0 and after.width()>0 and after.height()>0:
+                # Keep user orientation/zoom while restoring margin lost to aspect changes.
+                fraction = .5 if len(self.rows)==2 else 2/3 if len(self.rows)>1 else 1
+                old = before.width()/before.height()*fraction
+                new = after.width()/after.height()*fraction
+                edge = .91 if len(self.rows)>1 else .77
+                ratio = max(.89,edge/new)/max(.89,edge/old)
+                self.camera.SetParallelScale(self.camera.GetParallelScale()*ratio)
+        return super().eventFilter(obj,event)
 
     def choose(self):
         file,_ = QFileDialog.getOpenFileName(self,'打开实体','','模型 (*.stl *.obj)')
@@ -391,6 +486,23 @@ class Lab(QMainWindow):
         self.plan.setText(f'{pitch:.3f} mm / {term} · {n/count:.1f} 格 / {term}\n内存粗估 {self.estimate:.2f} GiB'+(' · 欠采样风险' if self.warning else ''))
         self.open.setVisible(self.shape.currentIndex()==2)
         self.high.setEnabled(self.gradient.isChecked() and self.low.isEnabled())
+        if self.embedded:
+            hints = (
+                (self.kind, '六结构对比自动计算 P/G/D，无需选曲面' if not single else '曲面类型'),
+                (self.wall, '单结构实体化时可选柱状或壁状' if not self.wall.isEnabled() else '实体化方式'),
+                (self.scale, '裁剪范围选择导入模型时可调整比例'),
+                (self.size, '导入原始尺寸；勾选等比调整即可修改' if not self.size.isEnabled() else '结构外形长边长度'),
+                (self.low, '零厚度曲面或物理壁厚控制时无需阈值' if not self.low.isEnabled() else '底部等值面阈值'),
+                (self.high, '启用沿 Z 渐变阈值、且阈值有效时可调'),
+                (self.mm, '仅实体壁状结构支持物理壁厚'),
+                (self.bottom, '开启物理壁厚后可调'),
+                (self.top, '开启物理壁厚、沿 Z 渐变后可调'),
+                (self.res, '自动采样时按周期与最薄壁厚设置；切换手动才可编辑'))
+            for widget,hint in hints:
+                widget.setToolTip(hint)
+                label = self.form.labelForField(widget)
+                if label is not None:
+                    label.setToolTip(hint)
         self.valid = False
         self.save.setEnabled(False)
         self.status.setText('参数已更改，请重新生成。当前视图保留上次结果。')
@@ -433,6 +545,8 @@ class Lab(QMainWindow):
         self.spin_demo.setEnabled(False)
         self.demo.setEnabled(False)
         self.params.setEnabled(False)
+        if self.embedded:
+            self.preset_bar.setEnabled(False)
         self.run.setEnabled(False)
         self.save.setEnabled(False)
         self.valid = False
@@ -452,6 +566,8 @@ class Lab(QMainWindow):
             self.spin_demo.setEnabled(True)
             self.demo.setEnabled(True)
             self.params.setEnabled(True)
+            if self.embedded:
+                self.preset_bar.setEnabled(True)
             self.run.setEnabled(True)
             try:
                 meshes,self.volume,period,h = job.result()
@@ -472,7 +588,7 @@ class Lab(QMainWindow):
                 self.status.setText(f'{term} {period:.2f} mm   ·   网格 {h:.3f} mm\n阈值无单位，薄壁请提高采样精度复核。')
             except Exception as e:
                 self.status.setText('生成失败，旧视图未更新。'+str(e)[:150])
-        if self.rows and self.spin.isChecked() and not self.isMinimized():
+        if self.rows and self.spin.isChecked() and not self.isMinimized() and (not self.embedded or self.isVisible()):
             self.camera.Azimuth(.26)
             self.win.Render()
 
@@ -486,7 +602,7 @@ class Lab(QMainWindow):
             r = vtk.vtkRenderer()
             self.win.AddRenderer(r)
             r.SetActiveCamera(self.camera)
-            r.SetBackground(.095,.115,.14)
+            r.SetBackground(*((.085,.105,.135) if self.embedded else (.095,.115,.14)))
             r.UseFXAAOn()
             if len(meshes)==2:
                 r.SetViewport(i*.5+.001,0,(i+1)*.5-.001,1)
@@ -515,8 +631,10 @@ class Lab(QMainWindow):
             mapper.marker = overlay(r,(1,.23,.12))
             text = vtk.vtkTextActor()
             text.SetInput(self.names[i].split(' ·')[0].replace('→','->').replace(' 旋节型','') + ('   NETWORK' if '柱' in self.names[i] else '   HONEYCOMB' if getattr(m,'rounds',0) else '   DUAL MESH' if hasattr(m,'rods') else '   F = 0' if '零' in self.names[i] else '   SHEET'))
-            text.SetPosition(14,12)
-            text.GetTextProperty().SetFontSize(16)
+            text.SetPosition(15,16)
+            text.GetTextProperty().SetFontSize(15 if self.embedded else 16)
+            if self.embedded:
+                text.GetTextProperty().SetColor(.79,.83,.89)
             r.AddViewProp(text)
             self.rows.append((r,m,mapper))
         self.probe.setChecked(False)
@@ -541,7 +659,8 @@ class Lab(QMainWindow):
         self.camera.SetViewUp(0,0,1)
         width,height = self.win.GetSize()
         aspect = width/max(height,1)*(.5 if len(self.rows)==2 else 2/3 if len(self.rows)>1 else 1)
-        self.camera.SetParallelScale(max(.89,.77/max(aspect,.1))*d)
+        edge = .91 if self.embedded and len(self.rows)>1 else .77
+        self.camera.SetParallelScale(max(.89,edge/max(aspect,.1))*d)
         if np.min(self.hi-self.lo)<.3*d and len(self.rows)==1:
             self.camera.Zoom(1.45)
         self.camera.SetClippingRange(.01*d,9*d)

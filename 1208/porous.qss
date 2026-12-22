@@ -15,3 +15,12 @@ QGroupBox::title {color:#99d9c6;}
 QSlider::groove:horizontal {height:4px;background:#43515f;}
 QSlider::handle:horizontal {background:#80c7b3;width:12px;margin:-4px 0;border-radius:6px;}
 QToolTip {background:#161b22;color:#e6ebf0;padding:5px;}
+
+QLabel#inspectorHeading { color:#b7c8d4; font-size:13px; font-weight:600; border-bottom:1px solid #394450; padding:7px 0 5px; }
+QLabel#inspectorStatus { background:#1d252e; color:#c0ccd7; padding:7px 8px; border:1px solid #3b4855; border-radius:4px; }
+QLabel#inspectorEstimate { background:#1d252e; color:#aec3c9; padding:5px 8px; border-radius:4px; }
+QPushButton#primary:enabled {background:#36594f; color:#d7f2e8; font-weight:600; border:1px solid #629884; }
+QPushButton#primary:hover:enabled {background:#416c5e;}
+QTabWidget#inspectorTabs QTabBar::tab {padding:8px 10px;}
+QTabWidget#inspectorTabs QTabBar::tab:selected { border-bottom:2px solid #89cfb7; }
+QWidget QDoubleSpinBox:disabled, QWidget QSpinBox:disabled { color:#9daab8; background:#252d37; border-color:#303946; }

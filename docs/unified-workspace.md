@@ -9,6 +9,17 @@
 ## 架构边界
 同一主窗口有三个惰性创建的功能页，原两套求解器及各自视口复用，不是另一个启动器。可继续单独启动原先的两个课堂模块。工作台仍须用户明确选定来源 A/B/加工结果，以及送回 A/B/切片，绝不会默默覆盖原件。多孔页参数只在本次会话中保留，旧 `.meshwork` 序列化格式没有改；不宣称可跨重启恢复多孔参数。没有修改算法、切片参数和实验结果。云端源码测试不代替真实 Windows 显卡、EXE 或实体试打印；实际 G-code 仍依赖用户本机配置的 PrusaSlicer。
 
+## 交互与版式
+
+视觉保持课程版现有的深色工作台，并保留对比结构的绿/蓝材质，不将实验功能做成装饰卡片。
+- 固定顶栏按任务切换三种工作区；当前页有高亮下沿，支持鼠标与 Alt+1 / 2 / 3。切换不清空参数、模型或观察状态。只有模型页显示原编辑器的工具、侧栏及加工状态。
+- 多孔页面将**来源 / 读取外形**与**输出至 / 返回工作台**分开；来源选择并不自动覆盖正在调整的模型。页底显示本页来源和有效性，报告计算中、需要重新生成或输入已变化。生成动作在参数侧栏底部固定，回传操作位于顶部，两处职责不同。
+- 周期页分成“结构参数”“观察与输出”，预设收成一行。梯度页保留已有任务标签，分组显示参数，用选择/应用替代占满画布的多颗预设按钮。两页都可以滚动检查不常用参数，不必滚到底才能生成。
+- 周期六模型对比保留共同比例，细分隔线及统一位置标签帮助阅读；调整窗口宽度时保持留白。局部模式/高级参数不适用时通过说明/提示显示原因。
+- QA 脚本：`python packaging/workspace_layout_qa.py ./layout 1440x900 1280x720`。用 `QT_SCALE_FACTOR=1.25` 单独启动测逻辑窄窗；它检查真实点击、键盘页签、参数面板滚动、生成及回传控件可见、视口清晰与实际窗口尺寸。
+
+参考的是产品结构，不是照搬配色或图标：[PrusaSlicer 界面与切片动作](https://help.prusa3d.com/article/ui-overview_1766)、[PrusaSlicer 参数层级](https://help.prusa3d.com/article/simple-advanced-expert-modes_1765)、[Fusion 的任务工作区](https://help.autodesk.com/cloudhelp/ENU/Fusion-GetStarted/files/GS-WORKSPACES.htm)、[Blender 工作区切换](https://docs.blender.org/manual/en/latest/interface/window_system/workspaces.html)。
+
 ## 源码与回滚
 - 稳定基线：`release/v1.0-course` 提交 `fd24c1bb4c8364656b190e0c9125aa3cd048d29d`。保留它及原打包目录，不要用本次源码替换原 EXE 的内部文件。
 - 候选分支：`feature/unified-workspace`；云端本地标签 `baseline/unified-workspace-fd24c1b` 指向同一稳定提交。没有推送任何分支、标签或 Release。

@@ -74,7 +74,6 @@ def launch(owner, graded):
         lab.readout.setWordWrap(True)
         lab.status.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         lab.status.setMinimumHeight(94)
-        lab.go.setObjectName('send')
 
     def incoming():
         i = source.currentIndex()
@@ -181,4 +180,6 @@ def launch(owner, graded):
     lab.sync_timer.timeout.connect(sync)
     lab.sync_timer.start(200)
     sync()
+    from workspace_chrome_1208 import decorate_porous_bridge
+    decorate_porous_bridge(lab,bar,source,take,target,send,graded)
     return lab

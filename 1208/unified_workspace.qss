@@ -1,0 +1,85 @@
+/* Shared, deliberately scoped chrome. Existing inspectors retain their own
+   styling and data; no global widget rules or changed interaction semantics. */
+QToolBar#workspaceNavigation {
+    background: #1B2028;
+    border: 0;
+    border-bottom: 1px solid #333D49;
+    padding: 0px 16px;
+    spacing: 0px;
+}
+QTabBar#workspaceTabs { background: transparent; qproperty-drawBase: 0; }
+QTabBar#workspaceTabs::tab {
+    background: transparent;
+    color: #A9B7C5;
+    padding: 9px 20px;
+    min-width: 102px;
+    min-height: 19px;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0px 3px 0px 0px;
+}
+QTabBar#workspaceTabs::tab:hover {
+    background: #27313B;
+    color: #E6EDF3;
+}
+QTabBar#workspaceTabs::tab:selected {
+    background: #27353A;
+    color: #BDF0E3;
+    font-weight: 600;
+    border-bottom: 2px solid #80C7B3;
+}
+QTabBar#workspaceTabs::tab:focus {
+    border-left: 1px solid #80C7B3;
+    border-right: 1px solid #80C7B3;
+    border-top: 1px solid #80C7B3;
+}
+QToolBar#workspaceTransfer {
+    background: #202630;
+    border: 0;
+    border-bottom: 1px solid #37414D;
+    padding: 7px 12px;
+    spacing: 8px;
+}
+QToolBar#workspaceTransfer QLabel#workspaceFieldLabel {
+    color: #B7C5D2;
+    font-size: 12px;
+    padding: 0px 2px 0px 0px;
+}
+QToolBar#workspaceTransfer QComboBox {
+    padding: 5px 10px;
+    min-height: 21px;
+}
+QToolBar#workspaceTransfer QPushButton {
+    min-height: 21px;
+    padding: 5px 13px;
+    border-radius: 4px;
+}
+QToolBar#workspaceTransfer QPushButton#send:enabled {
+    color: #112922;
+    background: #80C7B3;
+    border: 1px solid #98DDCA;
+    font-weight: 600;
+}
+QToolBar#workspaceTransfer QPushButton#send:enabled:hover {
+    background: #A5D9CA;
+}
+QToolBar#workspaceTransfer QPushButton#send:disabled {
+    color: #91A0AE;
+    background: #28313C;
+    border: 1px solid #3D4B59;
+}
+QStatusBar#workspaceStatus {
+    background: #1B2028;
+    border-top: 1px solid #37414D;
+    min-height: 27px;
+}
+QStatusBar#workspaceStatus QLabel {
+    font-size: 12px;
+    padding: 3px 10px;
+    color: #ACBCCB;
+}
+QLabel#workspaceResultStatus[tone="ready"] { color: #A5DFCE; }
+QLabel#workspaceResultStatus[tone="busy"] { color: #B7D8F0; }
+QLabel#workspaceResultStatus[tone="warn"] { color: #F0C38B; }

@@ -59,6 +59,8 @@ class UnifiedWorkspace(QObject):
         self.editor_dock = owner.experience.dock
         self.dock_visible = True
         QApplication.instance().installEventFilter(self)
+        from workspace_chrome_1208 import install_workspace_chrome
+        install_workspace_chrome(self, frame, layout)
 
     def eventFilter(self, obj, event):
         # A window-level Ctrl+Z / F must never operate a hidden editor.

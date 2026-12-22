@@ -49,7 +49,8 @@ from painting import PaintTools,Curve,guide
 class Studio(PaintTools,QMainWindow):
     def __init__(self, parent=None):
         super().__init__(parent)
-        if parent is not None:
+        self.embedded = parent is not None
+        if self.embedded:
             self.setWindowFlags(Qt.WindowType.Widget)
         self.setWindowTitle('1222   /   梯度多孔结构实验室')
         self.resize(1360,860)
@@ -64,6 +65,9 @@ class Studio(PaintTools,QMainWindow):
         root = QWidget()
         self.setCentralWidget(root)
         lay = QHBoxLayout(root)
+        if self.embedded:
+            lay.setContentsMargins(8,6,8,8)
+            lay.setSpacing(10)
         left = QVBoxLayout()
         lay.addLayout(left,1)
         presets = QHBoxLayout()
@@ -77,8 +81,19 @@ class Studio(PaintTools,QMainWindow):
         presets.addWidget(self.bar)
         actions = QHBoxLayout(self.bar)
         actions.setContentsMargins(0,0,0,0)
-        for i,text in enumerate(['线性对照','径向球体','外密内疏猫','圆环映射','局部加强','双结构过渡']):
-            button(actions,text,lambda _,j=i:self.preset(j))
+        presets_list = ['线性对照','径向球体','外密内疏猫','圆环映射','局部加强','双结构过渡']
+        if self.embedded:
+            actions.addWidget(QLabel('结构预设'))
+            selection = QComboBox()
+            selection.addItems(presets_list)
+            selection.setToolTip('选择示例将替换当前参数；点击应用才生成。')
+            actions.addWidget(selection,1)
+            button(actions,'应用预设',lambda _:self.preset(selection.currentIndex()))
+            actions.addStretch(1)
+            self.preset_choice = selection
+        else:
+            for i,text in enumerate(presets_list):
+                button(actions,text,lambda _,j=i:self.preset(j))
         self.view = QVTKRenderWindowInteractor(root)
         left.addWidget(self.view,1)
         self.win = self.view.GetRenderWindow()
@@ -95,6 +110,9 @@ class Studio(PaintTools,QMainWindow):
         line.addWidget(self.cut,1)
         self.caption = QLabel()
         line.addWidget(self.caption)
+        if self.embedded:
+            line = QHBoxLayout()
+            left.addLayout(line)
         self.color = QCheckBox('色谱')
         self.color.setChecked(True)
         line.addWidget(self.color)
@@ -117,6 +135,8 @@ class Studio(PaintTools,QMainWindow):
         col = QVBoxLayout(right)
         col.setContentsMargins(4,0,4,0)
         self.tabs = QTabWidget()
+        if self.embedded:
+            self.tabs.setObjectName('inspectorTabs')
         col.addWidget(self.tabs,1)
         def page(name):
             scroll = QScrollArea()
@@ -126,7 +146,19 @@ class Studio(PaintTools,QMainWindow):
             self.tabs.addTab(scroll,name)
             form = QFormLayout(widget)
             form.setRowWrapPolicy(QFormLayout.RowWrapPolicy.WrapLongRows)
+            if self.embedded:
+                form.setContentsMargins(10,8,10,10)
+                form.setLabelAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+                form.setFieldGrowthPolicy(QFormLayout.FieldGrowthPolicy.AllNonFixedFieldsGrow)
+                form.setVerticalSpacing(5)
+                form.setHorizontalSpacing(10)
             return form
+        def heading(form,text):
+            if self.embedded:
+                h=QLabel(text)
+                h.setObjectName('inspectorHeading')
+                form.addRow(h)
+                return h
         def combo(form,label,items,watch=True):
             w = QComboBox()
             w.addItems(items)
@@ -146,9 +178,11 @@ class Studio(PaintTools,QMainWindow):
             return w
         a = page('结构')
         self.a = a
+        heading(a,'范围与曲面')
         self.shape = combo(a,'范围',SHAPES)
         self.openfile = button(a,'选择模型文件…',self.choose)
         self.kind = combo(a,'曲面',KINDS)
+        self.mix_heading = heading(a,'双结构过渡')
         self.first = combo(a,'起点 A',KINDS[:3])
         self.second = combo(a,'终点 B',KINDS[:3])
         self.second.setCurrentIndex(1)
@@ -162,10 +196,12 @@ class Studio(PaintTools,QMainWindow):
         a.addRow(self.alpha_color)
         self.mix_note = QLabel('F = (1−α) A + α B\n绿色 A → 金色 B · 方向向量见梯度页')
         a.addRow(self.mix_note)
+        heading(a,'尺寸与采样')
         self.dims = [num(a,key,v,2,1000,.5) for key,v in zip(['X 长 mm','Y 宽 mm','Z 高 mm'],DEFAULT['dims'])]
         self.pitch = num(a,'基准波长 mm',12,1,500)
         self.n = num(a,'长边格数',112,48,240,1)
         self.seed = num(a,'种子',1215,0,999999,1)
+        heading(a,'求交与对照')
         self.compare = combo(a,'对照',['独立显示','均质 / 梯度','条带 / 圆环'])
         self.precise = QCheckBox('精细求交 · 保留孔口锐边')
         self.precise.setChecked(True)
@@ -180,6 +216,7 @@ class Studio(PaintTools,QMainWindow):
         a.addRow(self.tip)
         b = page('梯度')
         self.b = b
+        heading(b,'空间分布与壁厚')
         self.mode = combo(b,'空间分布',MODES)
         self.lo = num(b,'起点 mm',1,.05,50)
         self.hi = num(b,'终点 mm',2.6,.05,50)
@@ -187,12 +224,14 @@ class Studio(PaintTools,QMainWindow):
         self.rev.toggled.connect(self.dirty)
         b.addRow(self.rev)
         self.vec = [num(b,'方向 '+s,1,-10,10) for s in 'XYZ']
+        heading(b,'变化函数')
         self.curve = combo(b,'变化规律',CURVES)
         self.power = num(b,'幂指数',2,.1,10)
         self.knots = [num(b,f'位置 {i*25}%',v,0,1,.05) for i,v in enumerate(DEFAULT['knots'])]
         self.editor = Curve(self.knots)
         self.editor.setToolTip('横轴为归一化位置百分比，纵轴从起点到终点，拖动圆点改变权重')
         b.addRow(self.editor)
+        heading(b,'高级控制')
         self.euclidean = QCheckBox('零曲面距离补偿 · 含圆环')
         self.euclidean.setToolTip('在映射后的三维空间内计算到离散零曲面的最近距离，增加计算时间')
         self.euclidean.toggled.connect(self.dirty)
@@ -204,10 +243,12 @@ class Studio(PaintTools,QMainWindow):
         b.addRow(self.inverse)
         self.target = num(b,'目标 %',70,15,95,1)
         c = page('局部')
+        heading(c,'测量与局部画笔')
         self.action = combo(c,'左键',['旋转','点选测厚','添加强化 / 减薄点','连续涂抹'],False)
         self.sigma = num(c,'高斯 σ mm',4,.1,200,.5,False)
         self.value = num(c,'中心壁厚 mm',3,.05,50,.1,False)
         c.addRow(QLabel('在右侧结果或独立视图上点击蓝红曲面。\n添加多个点后，点击生成更新。'))
+        heading(c,'已添加的局部区域')
         self.points = QListWidget()
         self.points.setMaximumHeight(116)
         c.addRow(self.points)
@@ -230,15 +271,18 @@ class Studio(PaintTools,QMainWindow):
         button(c,'移除选中点',self.remove)
         button(c,'清除所有点',self.clear)
         d = page('数据')
+        heading(d,'壁厚分析与云图')
         self.analyse = QCheckBox('生成时分析法向壁厚与偏差')
         self.analyse.toggled.connect(self.dirty)
         d.addRow(self.analyse)
         self.metric = combo(d,'云图',['设计壁厚','法向穿透','偏差 · 实测减设计'],False)
         self.metric.setEnabled(False)
+        self.metric.setToolTip('勾选生成时分析法向壁厚与偏差，并成功生成后可查看不同云图。')
         self.metric.currentIndexChanged.connect(self.change_map)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         d.addRow(self.summary)
+        heading(d,'截面数据与导出')
         self.chart = Chart()
         self.chart.setFixedHeight(160)
         d.addRow(self.chart)
@@ -248,9 +292,20 @@ class Studio(PaintTools,QMainWindow):
         d.addRow(QLabel('按输入壁厚 × 0.75 / 1 / 1.25 / 1.5\n批量实验不使用孔隙率反求。'))
         self.status = QLabel()
         self.status.setWordWrap(True)
-        col.addWidget(self.status)
+        self.status.setObjectName('inspectorStatus')
+        if self.embedded:
+            status_scroll = QScrollArea()
+            status_scroll.setWidgetResizable(True)
+            status_scroll.setWidget(self.status)
+            status_scroll.setFixedHeight(114)
+            col.addWidget(status_scroll)
+        else:
+            col.addWidget(self.status)
         self.go = button(col,'生成结构',self.run)
         self.go.setObjectName('primary')
+        if self.embedded:
+            self.go.setMinimumHeight(34)
+            self.go.setToolTip('生成或更新当前结构，同时检查封闭性。')
         self.save = button(col,'导出完整结果 STL',self.export)
         self.shape.currentIndexChanged.connect(lambda _:self.clear(reset=True))
         self.timer = QTimer(self)
@@ -270,7 +325,11 @@ class Studio(PaintTools,QMainWindow):
         self.chart.update()
         self.csv.setEnabled(False)
         self.status.setText('参数已修改 · 重新生成后更新视图和统计')
+        if self.embedded:
+            self.status.adjustSize()
         s = self.shape.currentIndex()
+        if self.mix_heading is not None:
+            self.a.setRowVisible(self.mix_heading,self.kind.currentIndex()==7)
         for w in (self.first,self.second,self.mix_axis,self.center,self.width_pct,self.smooth,self.alpha_color,self.mix_note):
             self.a.setRowVisible(w,self.kind.currentIndex()==7)
         self.a.setRowVisible(self.precise,s not in (0,6))
@@ -504,7 +563,9 @@ class Studio(PaintTools,QMainWindow):
             label = vtk.vtkTextActor()
             name = ('STRIP','RING')[i] if self.compare.currentIndex()==2 else ('UNIFORM' if i<len(rows)-1 else 'RESULT')
             label.SetInput(name+('   |   '+f'{m.pore:.1%} void' if m.is_volume else '   |   CHECK MESH'))
-            label.GetTextProperty().SetFontSize(17)
+            label.GetTextProperty().SetFontSize(15 if self.embedded else 17)
+            if self.embedded:
+                label.GetTextProperty().SetColor(.79,.83,.89)
             label.SetPosition(15,16)
             r.AddViewProp(label)
             self.actors.append((r,mapper))
@@ -597,6 +658,10 @@ class Studio(PaintTools,QMainWindow):
             self.cut.setValue(50)
         self.cap.setEnabled(not on)
         self.color.setEnabled(not on)
+        if self.embedded:
+            hint = '关闭截面独显后可调' if on else ''
+            self.cap.setToolTip(hint)
+            self.color.setToolTip(hint)
         self.clip()
         self.fit()
 
