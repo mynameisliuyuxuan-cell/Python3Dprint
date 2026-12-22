@@ -3,7 +3,7 @@ from pathlib import Path
 import sys,os,json,traceback,hashlib
 from unittest.mock import patch
 import numpy as np
-from PyQt6.QtWidgets import QApplication,QFileDialog
+from PyQt6.QtWidgets import QApplication,QFileDialog,QMessageBox
 from PyQt6.QtCore import QTimer,QPoint,QRect
 from PyQt6.QtGui import QImage,QPainter
 from PyQt6.QtTest import QTest
@@ -111,6 +111,57 @@ def main():
             w.experience.save_preferences();assert (out/'preferences.ini').is_file()
             report['checks']['settings_and_template_protection']=True
             report['opengl']=w.render_window.ReportCapabilities().splitlines()[:3]
+            import time, trimesh
+            def ready(lab):
+                deadline=time.monotonic()+65
+                while lab.job is not None and time.monotonic()<deadline:
+                    QTest.qWait(60)
+                QTest.qWait(300)
+                assert lab.job is None and lab.valid, lab.hint.text()
+            def capture(lab,name):
+                view=lab.view
+                window=view.GetRenderWindow()
+                window.Render()
+                filt=vtk.vtkWindowToImageFilter()
+                filt.SetInput(window)
+                filt.ReadFrontBufferOff()
+                filt.Update()
+                x,y,_=filt.GetOutput().GetDimensions()
+                pixels=np.flipud(vtk_to_numpy(filt.GetOutput().GetPointData().GetScalars()).reshape(y,x,3)).copy()
+                shot=lab.grab()
+                painter=QPainter(shot)
+                painter.drawImage(QRect(view.mapTo(lab,QPoint()),view.size()),QImage(pixels.data,x,y,pixels.strides[0],QImage.Format.Format_RGB888))
+                painter.end()
+                assert shot.save(str(out/(name+'.png')))
+            w.set_source('A',trimesh.creation.box([36,24,24]),'测试体')
+            w.auto_preview.setChecked(False)
+            screenshot('integrated')
+            for graded in (False,True):
+                lab=w.open_porous(graded)
+                ready(lab)
+                source,take,target,send=lab.bridge
+                if not graded:
+                    capture(lab,'periodic')
+                source.setCurrentIndex(0)
+                take.click()
+                ready(lab)
+                assert lab.shape.currentIndex()==(3 if graded else 2)
+                if graded:
+                    lab.preset(5)
+                    ready(lab)
+                    assert lab.rows[-1].alpha is not None
+                    capture(lab,'gradient')
+                assert send.isEnabled(),lab.hint.text()
+                target.setCurrentIndex(1 if graded else 2)
+                with patch('PyQt6.QtWidgets.QMessageBox.question',return_value=QMessageBox.StandardButton.Yes):
+                    send.click()
+                assert not lab.isVisible()
+                if graded:
+                    assert w.sources['B'].is_volume and w.names['B']=='梯度设计'
+                    report['checks']['graded_faces']=len(w.sources['B'].faces)
+                else:
+                    assert w.tabs.currentWidget() is w.settings_panel
+                    report['checks']['periodic_to_slice']=True
             report['passed']=True;w.close();code=0
         except Exception:
             report['passed']=False;report['error']=traceback.format_exc();w.close();code=1

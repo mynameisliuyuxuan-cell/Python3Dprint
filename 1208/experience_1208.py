@@ -208,6 +208,8 @@ class ModelEditor(Workbench):
         self.menuBar().actions()[0].menu().addAction('外部依赖设置…',lambda:runtime.show_dialog(self))
         from material_library_1208 import install
         install(self)
+        import porous_1208
+        porous_1208.install(self)
     def showEvent(self,event):
         super().showEvent(event)
         if self.experience:QTimer.singleShot(0,self.experience.clamp_window)

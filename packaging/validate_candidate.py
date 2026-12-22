@@ -2,9 +2,10 @@
 from pathlib import Path
 import subprocess,os,shutil,json,time,tempfile
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'docs/release_v1/P5'
+OUT=ROOT/'docs/release_v1/Porous'
+OUT.mkdir(parents=True,exist_ok=True)
 base=Path(tempfile.mkdtemp(prefix='LayerLab 独立验收 空格 '));target=base/'LayerLab'
-shutil.copytree(ROOT/'dist/LayerLab',target)
+shutil.copytree(ROOT/'dist/porous/LayerLab',target)
 records=[]
 for mode in ('full','no_prusa'):
     env={k.upper():v for k,v in os.environ.items()}
@@ -18,7 +19,8 @@ for mode in ('full','no_prusa'):
     print('Frozen acceptance',mode,'PID',p.pid,flush=True)
     try:code=p.wait(timeout=150)
     except subprocess.TimeoutExpired:p.terminate();p.wait(timeout=15);code='timeout'
-    result=dict(mode=mode,executable=str(target/'LayerLab.exe'),pid=p.pid,exit_code=code,elapsed=time.perf_counter()-start,working_directory=str(base),path_sanitized=True,process_exited=p.poll() is not None)
+    import hashlib
+    result=dict(mode=mode,bundle_hash=hashlib.sha256((target/'LayerLab.exe').read_bytes()).hexdigest(),executable=str(target/'LayerLab.exe'),pid=p.pid,exit_code=code,elapsed=time.perf_counter()-start,working_directory=str(base),path_sanitized=True,process_exited=p.poll() is not None)
     if (trial/'acceptance.json').exists():
         detail=json.loads((trial/'acceptance.json').read_text(encoding='utf-8'))
         result['passed']=bool(detail.get('passed'))

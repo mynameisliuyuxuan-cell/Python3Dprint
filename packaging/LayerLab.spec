@@ -17,7 +17,12 @@ datas.append((str(ROOT/'packaging'),'app/packaging'))
 datas.append((str(ROOT/'build/third_party_licenses'),'licenses'))
 for package in ('PyQt6','PyQt6-Qt6','PyQt6-sip','vtk','numpy','trimesh','manifold3d','opencv-python','matplotlib','pillow'):
     datas+=copy_metadata(package)
-hidden=['PyQt6.QtCore','PyQt6.QtGui','PyQt6.QtWidgets','PyQt6.QtSvg','PyQt6.QtTest','numpy','cv2','manifold3d','vtk','vtkmodules.qt.QVTKRenderWindowInteractor','unittest.mock','networkx']
+for folder in ('1215','1222'):
+    for p in (ROOT/folder).glob('*.py'):
+        if not p.name.startswith('check_'):
+            datas.append((str(p),'app/'+folder))
+datas.append((str(ROOT/'1027/ORIGAMI_Chat_Free.obj'),'app/1027'))
+hidden=['psutil','PyQt6.QtCore','PyQt6.QtGui','PyQt6.QtWidgets','PyQt6.QtSvg','PyQt6.QtTest','numpy','cv2','manifold3d','vtk','vtkmodules.qt.QVTKRenderWindowInteractor','unittest.mock','networkx']
 hidden+=collect_submodules('vtkmodules')+collect_submodules('trimesh')
 a=Analysis([str(ROOT/'main.py')],pathex=[],binaries=[],datas=datas,hiddenimports=hidden,
            excludes=own+['torch','torchvision','transformers','huggingface_hub','onnxruntime','PySide6','PySide2','PyQt5','tkinter'],noarchive=False)

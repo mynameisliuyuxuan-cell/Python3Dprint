@@ -1,0 +1,17 @@
+QWidget { color:#e6ebf0; background:#222831; font: 13px "Microsoft YaHei UI"; }
+QToolBar { padding:6px; spacing:8px; border:0; border-bottom:1px solid #39424e; background:#1a2028; }
+QLabel {background:transparent; padding:2px;}
+QLabel#brand {color:#91d8c3;font-weight:600;padding:0 12px;}
+QLabel#hint {color:#b5c7d5;padding:0 8px;}
+QPushButton,QComboBox,QSpinBox,QDoubleSpinBox,QLineEdit {background:#2c3541;border:1px solid #414c59;border-radius:4px;padding:4px 6px;min-height:19px;}
+QPushButton:hover,QComboBox:focus,QSpinBox:focus,QDoubleSpinBox:focus {border-color:#80c7b3;}
+QPushButton:checked,QPushButton:pressed,QTabBar::tab:selected {background:#34524e;color:#baf2e2;}
+QPushButton#send:enabled {background:#80c7b3;color:#152822;font-weight:600;padding:5px 12px;}
+QPushButton:disabled,QComboBox:disabled,QLabel:disabled {color:#8591a1;}
+QTabBar::tab {background:#1b2128;padding:7px 9px;}
+QTabWidget::pane,QScrollArea {border:0;}
+QGroupBox {border:0;border-top:1px solid #404a56;margin-top:12px;padding-top:9px;}
+QGroupBox::title {color:#99d9c6;}
+QSlider::groove:horizontal {height:4px;background:#43515f;}
+QSlider::handle:horizontal {background:#80c7b3;width:12px;margin:-4px 0;border-radius:6px;}
+QToolTip {background:#161b22;color:#e6ebf0;padding:5px;}

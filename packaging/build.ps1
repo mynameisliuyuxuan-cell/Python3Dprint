@@ -12,6 +12,6 @@ if ($LASTEXITCODE) { throw "Unsupported build interpreter" }
 if ($LASTEXITCODE) { throw "Build dependency installation failed" }
 & $buildPython (Join-Path $PSScriptRoot "collect_licenses.py")
 if ($LASTEXITCODE) { throw "License collection failed" }
-& $buildPython -m PyInstaller --noconfirm --distpath (Join-Path $projectRoot "dist") --workpath (Join-Path $projectRoot "build") (Join-Path $PSScriptRoot "LayerLab.spec")
+& $buildPython -m PyInstaller --noconfirm --distpath (Join-Path $projectRoot "dist/porous") --workpath (Join-Path $projectRoot "build/porous") (Join-Path $PSScriptRoot "LayerLab.spec")
 if ($LASTEXITCODE) { throw "PyInstaller failed" }
-Write-Host "Candidate build: $projectRoot\dist\LayerLab\LayerLab.exe"
+Write-Host "Candidate build: $projectRoot\dist\porous\LayerLab\LayerLab.exe"

@@ -14,5 +14,6 @@ for dist in md.distributions():
 for candidate in (Path(sys.base_prefix)/'LICENSE.txt',Path(sys.base_prefix)/'LICENSE'):
     if candidate.is_file():shutil.copyfile(candidate,out/'CPython-LICENSE.txt');break
 (out/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
-(root/'docs/release_v1/P5/build_dependency_inventory.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
+(root/'docs/release_v1/Porous').mkdir(parents=True,exist_ok=True)
+(root/'docs/release_v1/Porous/build_dependency_inventory.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
 print('Collected installed distribution notices:',len(manifest))

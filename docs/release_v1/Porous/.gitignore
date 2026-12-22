@@ -1,0 +1,10 @@
+*
+!.gitignore
+!README.md
+!tests.log
+!mix.log
+!verified.json
+!packaged_full/
+!packaged_full/gradient.png
+!packaged_full/periodic.png
+!packaged_full/integrated.png

@@ -14,7 +14,7 @@ LayerLab 自有代码采用 GPL-3.0-or-later，作者授权见 LICENSE_SCOPE.md�
 | PrusaSlicer | AGPL-3.0，上游 https://github.com/prusa3d/PrusaSlicer/blob/master/LICENSE | 不包含，只调用用户独立安装的程序 |
 | Intel/dpt-large | 模型卡 Apache-2.0：https://huggingface.co/Intel/dpt-large | 不含模型及 torch/transformers；仅源码可选 |
 | PyInstaller | GPL + bootloader exception，https://pyinstaller.org/en/stable/license.html | 仅构建工具/bootloader；不改变应用及依赖义务 |
-| 课程图片/地形/模型 | 见素材 NOTICE 和既有来源；不自动改为 GPL | 仅六套自建工程和作者明确允许的素材，不含私有人脸特征 |
+| 课程图片/地形/模型 | 见素材 NOTICE 和既有来源；不自动改为 GPL | 六套自建工程、浮雕素材及下述折纸猫，不含私有人脸特征 |
 
 打包时从隔离环境实际安装文件收集原版权、许可证和 notices 至 _internal/licenses；manifest.json 记录版本与文件。该清单不能替代各组件许可证正文。Qt/VTK 等可能还包含自身第三方代码，应保留随 wheel 提供的 notices。
 
@@ -23,3 +23,5 @@ LayerLab 自有代码采用 GPL-3.0-or-later，作者授权见 LICENSE_SCOPE.md�
 本候选目录的 _internal/app 保留最终应用实际 Python 源码、样例和重建脚本；课程完整历史源码另随 Source.zip/仓库提供。GPL/LGPL 组件的对应源码供给义务仍需在正式公开分发前落实，不能只把第三方网址当成已完成全部供给义务；本轮只生成本地验收候选包，不发布二进制或创建 Release。正式分发应按许可证要求同时安排匹配版本的第三方源码可获得方式、保留修改与替换共享库的能力。
 
 素材授权仅代表作者同意课程内置，不替代第三方来源权利。来源不完整的地图/图片应在正式公开分发前继续核验；详见 1208/assets/materials/NOTICE.md。
+
+多孔结构使用 psutil 7.2.2（BSD-3-Clause，随包保留许可）。折纸猫 1027/ORIGAMI_Chat_Free.obj 沿用课程实验素材，未确认再分发许可，仅供本地课程验证，公开发布前须核实授权或替换。
