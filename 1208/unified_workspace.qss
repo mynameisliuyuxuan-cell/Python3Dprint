@@ -4,7 +4,7 @@ QToolBar#workspaceNavigation {
     background: #1B2028;
     border: 0;
     border-bottom: 1px solid #333D49;
-    padding: 0px 16px;
+    padding: 4px;
     spacing: 0px;
 }
 QTabBar#workspaceTabs { background: transparent; qproperty-drawBase: 0; }

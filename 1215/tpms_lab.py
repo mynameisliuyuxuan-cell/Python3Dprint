@@ -15,6 +15,29 @@ import psutil, math
 from inspection import section,measure,overlay,display_surface
 from threading import Event
 
+def parallel_fit_scale(bounds,camera,aspect,*,fill=.82,rotate=False):
+    """Fit projected bounding box in both axes, without altering aspect or view pose."""
+    bounds = np.asarray(bounds,dtype=float)
+    center = bounds.mean(axis=0)
+    half = (bounds[1]-bounds[0])*.5
+    focal = np.asarray(camera.GetFocalPoint())
+    forward = np.asarray(camera.GetDirectionOfProjection())
+    up = np.asarray(camera.GetViewUp())
+    right = np.cross(forward,up)
+    right /= max(np.linalg.norm(right),1e-12)
+    up = np.cross(right,forward)
+    up /= max(np.linalg.norm(up),1e-12)
+    # During automatic azimuth rotation preserve the maximum radial projection.
+    if rotate and np.allclose(center,focal) and abs(right[2])<.005:
+        radial = np.linalg.norm(half[:2])
+        h = radial*np.linalg.norm(up[:2])+half[2]*abs(up[2])
+        w = radial
+    else:
+        h = np.dot(abs(up),half)+abs(np.dot(up,center-focal))
+        w = np.dot(abs(right),half)+abs(np.dot(right,center-focal))
+    return max(h,w/max(aspect,.1),.001)/fill
+
+
 def export_checked(m,path):
     if not m.is_volume:
         raise ValueError('网格未通过封闭实体检查')
@@ -297,8 +320,9 @@ class Lab(QMainWindow):
                 fraction = .5 if len(self.rows)==2 else 2/3 if len(self.rows)>1 else 1
                 old = before.width()/before.height()*fraction
                 new = after.width()/after.height()*fraction
-                edge = .91 if len(self.rows)>1 else .77
-                ratio = max(.89,edge/new)/max(.89,edge/old)
+                bounds = np.array((self.lo,self.hi))
+                settings = dict(fill=.83,rotate=self.spin.isChecked())
+                ratio = parallel_fit_scale(bounds,self.camera,new,**settings)/parallel_fit_scale(bounds,self.camera,old,**settings)
                 self.camera.SetParallelScale(self.camera.GetParallelScale()*ratio)
         return super().eventFilter(obj,event)
 
@@ -659,10 +683,12 @@ class Lab(QMainWindow):
         self.camera.SetViewUp(0,0,1)
         width,height = self.win.GetSize()
         aspect = width/max(height,1)*(.5 if len(self.rows)==2 else 2/3 if len(self.rows)>1 else 1)
-        edge = .91 if self.embedded and len(self.rows)>1 else .77
-        self.camera.SetParallelScale(max(.89,edge/max(aspect,.1))*d)
-        if np.min(self.hi-self.lo)<.3*d and len(self.rows)==1:
-            self.camera.Zoom(1.45)
+        if self.embedded:
+            self.camera.SetParallelScale(parallel_fit_scale(np.array((self.lo,self.hi)),self.camera,aspect,fill=.83,rotate=self.spin.isChecked()))
+        else:
+            self.camera.SetParallelScale(max(.89,.77/max(aspect,.1))*d)
+            if np.min(self.hi-self.lo)<.3*d and len(self.rows)==1:
+                self.camera.Zoom(1.45)
         self.camera.SetClippingRange(.01*d,9*d)
         self.win.Render()
 

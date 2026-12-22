@@ -344,8 +344,16 @@ class ModelEditor(Workbench):
     def closeEvent(self,event):
         if self.porous_busy():event.ignore();return
         visible=self.isVisible();super().closeEvent(event)
-        if event.isAccepted() and hasattr(self,"workspace"):self.workspace.discard_sessions(closing=True)
-        if event.isAccepted() and visible and self.experience:self.experience.save_preferences()
+        if event.isAccepted():
+            # Closing a Qt window hides it, but does not delete it. All recurring
+            # UI observers must stop before further application events arrive.
+            for timer in self.findChildren(QTimer):
+                timer.stop()
+            if hasattr(self,"workspace"):
+                QApplication.instance().removeEventFilter(self.workspace)
+                self.workspace.discard_sessions(closing=True)
+            if visible and self.experience:
+                self.experience.save_preferences()
 
 def main():
     app=QApplication(sys.argv);w=ModelEditor();w.show();w.viewport.Initialize()

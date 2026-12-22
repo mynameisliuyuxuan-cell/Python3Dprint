@@ -4,12 +4,12 @@ from concurrent.futures import ThreadPoolExecutor
 from PyQt6.QtWidgets import (QMainWindow,QApplication,QWidget,QHBoxLayout,QVBoxLayout,
     QFormLayout,QComboBox,QDoubleSpinBox,QLabel,QPushButton,QScrollArea,QSlider,
     QCheckBox,QFileDialog,QTabWidget,QListWidget,QLineEdit)
-from PyQt6.QtCore import QTimer,Qt
+from PyQt6.QtCore import QTimer,Qt,QEvent
 from PyQt6.QtGui import QPainter,QPen,QColor
 from vtkmodules.qt.QVTKRenderWindowInteractor import QVTKRenderWindowInteractor
 from graded import (vtk,np,Path,DEFAULT,KINDS,SHAPES,MODES,CURVES,generate,measure,
                     sample,local_void,export_checked,compute,solve)
-from tpms_lab import STYLE
+from tpms_lab import STYLE,parallel_fit_scale
 from pins import pin
 from edges import cap_actor,cut_face
 
@@ -665,6 +665,26 @@ class Studio(PaintTools,QMainWindow):
         self.clip()
         self.fit()
 
+    def _fit_scales(self,width,height):
+        # Fit by common camera so comparison maintains a common physical scale.
+        result = {}
+        aspect = width/max(height,1)/len(self.rows)
+        for m,(r,_) in zip(self.rows,getattr(self,'actors',[])):
+            cam = r.GetActiveCamera()
+            scale = parallel_fit_scale(m.bounds,cam,aspect,fill=.80)
+            result[cam] = max(scale,result.get(cam,0))
+        return result
+
+    def eventFilter(self,obj,event):
+        if self.embedded and obj is self.view and event.type()==QEvent.Type.Resize and self.rows:
+            old,new = event.oldSize(),event.size()
+            if min(old.width(),old.height(),new.width(),new.height())>0:
+                before = self._fit_scales(old.width(),old.height())
+                after = self._fit_scales(new.width(),new.height())
+                for cam,scale in after.items():
+                    cam.SetParallelScale(cam.GetParallelScale()*scale/before[cam])
+        return super().eventFilter(obj,event)
+
     def fit(self):
         width,height = self.win.GetSize()
         for m,(r,_) in zip(self.rows,getattr(self,'actors',[])):
@@ -685,6 +705,9 @@ class Studio(PaintTools,QMainWindow):
                 span = np.delete(size,axis)
                 cam.SetParallelScale(.56*max(span[1],span[0]/max(.1,aspect)))
             cam.SetClippingRange(.05*d,9*d)
+        if self.embedded:
+            for camera,scale in self._fit_scales(width,height).items():
+                camera.SetParallelScale(scale)
         self.win.Render()
 
     def clip(self):

@@ -54,6 +54,11 @@ def install_workspace_chrome(workspace, frame, layout):
         nav.setTabToolTip(i, f'{name}（Alt+{i + 1}）')
         nav.setAccessibleTabName(i, name)
     owner.setStyleSheet(owner.styleSheet() + '\n' + STYLE.read_text(encoding='utf-8'))
+    # QToolBar may otherwise reserve its inherited icon/handle height as well
+    # as the 40px tab. Explicit logical sizes keep click targets and density
+    # constant across normal and high-DPI displays.
+    nav.setFixedHeight(42)
+    bar.setFixedHeight(50)
 
     def status_for_page(index):
         # Never display source-editor warnings/step counters while another
