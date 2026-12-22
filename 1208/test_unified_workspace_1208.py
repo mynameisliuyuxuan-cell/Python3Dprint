@@ -79,6 +79,21 @@ class UnifiedTests(unittest.TestCase):
         self.assertFalse(g.bridge[-1].isEnabled(),g.hint.text())
         self.assertIn('重新读取',g.hint.text())
 
+    def test_recomputed_result_has_distinct_revision(self):
+        w=self.w; w.mount_demo()
+        w.edit_future.result(timeout=45); w.finish_job()
+        w.auto_preview.setChecked(False)
+        g=w.open_porous(True); finish(g)
+        source,take,target,send=g.bridge
+        g.n.setValue(48); source.setCurrentIndex(2); take.click(); finish(g)
+        self.assertTrue(send.isEnabled(),g.hint.text())
+        w.workspace.activate(0)
+        original_revision=w.revision
+        w.run_boolean(); w.edit_future.result(timeout=45); w.finish_job()
+        self.assertEqual(w.revision,original_revision)
+        w.workspace.activate(2); QTest.qWait(350)
+        self.assertFalse(send.isEnabled(),g.hint.text())
+
     def test_periodic_source_to_object_preserves_source(self):
         w=self.w
         src=trimesh.creation.box([28,24,20]);w.set_source('A',src,'原件')

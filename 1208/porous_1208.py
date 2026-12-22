@@ -90,7 +90,8 @@ def launch(owner, graded):
                 return
             from fields import WorkspaceMesh
             path = WorkspaceMesh(source.currentText(), mesh)
-            lab.input_revision = owner.revision
+            lab.input_is_result = source.currentIndex() == 2
+            lab.input_revision = revision_token()
             if graded:
                 lab.file = path
                 lab.openfile.setText(path.name)
@@ -120,9 +121,12 @@ def launch(owner, graded):
             return lab.file if lab.shape.currentIndex()==3 else None
         return lab.path if lab.shape.currentIndex()==2 else None
 
+    def revision_token():
+        return (owner.revision, owner._result_epoch if lab.input_is_result else None)
+
     def is_stale():
         from fields import WorkspaceMesh
-        return isinstance(current_input(), WorkspaceMesh) and lab.input_revision != owner.revision
+        return isinstance(current_input(), WorkspaceMesh) and lab.input_revision != revision_token()
 
     def sync():
         m = result()
