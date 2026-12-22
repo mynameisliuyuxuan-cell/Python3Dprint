@@ -80,9 +80,11 @@ class UnifiedTests(unittest.TestCase):
         self.assertIn('重新读取',g.hint.text())
 
     def test_recomputed_result_has_distinct_revision(self):
-        w=self.w; w.mount_demo()
-        w.edit_future.result(timeout=45); w.finish_job()
-        w.auto_preview.setChecked(False)
+        w=self.w; w.auto_preview.setChecked(False)
+        w.set_source('A',trimesh.creation.box([32,24,20]),'A')
+        w.set_source('B',trimesh.creation.box([48,48,48]),'B')
+        w.operation.setCurrentIndex(w.operation.findData('intersection'))
+        w.run_boolean(); w.edit_future.result(timeout=45); w.finish_job()
         g=w.open_porous(True); finish(g)
         source,take,target,send=g.bridge
         g.n.setValue(48); source.setCurrentIndex(2); take.click(); finish(g)

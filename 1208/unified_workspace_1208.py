@@ -1,7 +1,29 @@
 """One shell for the editor and both computational pages; no nested event loop."""
+from weakref import ref
+
 from PyQt6.QtCore import Qt, QSignalBlocker, QObject, QEvent
 from PyQt6.QtGui import QAction, QShortcut
 from PyQt6.QtWidgets import QApplication, QWidget, QVBoxLayout, QTabBar, QStackedWidget, QToolBar
+
+
+def guard_vtk_lifetime(view):
+    """Qt parent destruction and the app can both close this native VTK view."""
+    weak_view = ref(view)
+    original = type(view).Finalize
+    def finalize_once():
+        widget = weak_view()
+        if widget is None or getattr(widget, '_render_finalized', False):
+            return
+        widget._render_finalized = True
+        widget.setUpdatesEnabled(False)
+        widget._Timer.stop()
+        window = widget.GetRenderWindow()
+        interactor = window.GetInteractor()
+        if interactor is not None:
+            interactor.Disable()
+            interactor.SetRenderWindow(None)
+        original(widget)
+    view.Finalize = finalize_once
 
 
 class UnifiedWorkspace(QObject):
@@ -11,6 +33,7 @@ class UnifiedWorkspace(QObject):
         super().__init__(owner)
         self.owner, self.factory, self.pages = owner, factory, {}
         self.active = 0
+        guard_vtk_lifetime(owner.viewport)
         editor = owner.takeCentralWidget()
         frame = QWidget(owner)
         layout = QVBoxLayout(frame)
@@ -60,6 +83,7 @@ class UnifiedWorkspace(QObject):
                     self.nav.setCurrentIndex(self.active)
                 return
             self.pages[index] = page
+            guard_vtk_lifetime(page.view)
             self.stack.addWidget(page)
         if index and not self.active:
             self.dock_visible = not self.editor_dock.isHidden()

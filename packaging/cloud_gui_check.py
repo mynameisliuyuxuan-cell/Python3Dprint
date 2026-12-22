@@ -30,6 +30,22 @@ sys.path.insert(0,str(root))
 if entry=="main.py":
     runpy.run_path(str(root / entry),run_name="__main__")
 elif entry=="unittest":
-    runpy.run_module("unittest",run_name="__main__")
+    try:
+        runpy.run_module("unittest",run_name="__main__")
+    finally:
+        # Qt test modules hold one global QApplication, and closed (hidden)
+        # top-level widgets can outlive the interpreter's VTK extension state.
+        # Release those native objects while both Python and the Qt loop exist.
+        from PyQt6 import sip
+        from PyQt6.QtCore import QCoreApplication, QEvent
+        from PyQt6.QtWidgets import QApplication
+        import gc
+        app=QApplication.instance()
+        if app is not None:
+            QCoreApplication.sendPostedEvents(None,QEvent.Type.DeferredDelete)
+            for widget in app.topLevelWidgets():
+                if not sip.isdeleted(widget):
+                    sip.delete(widget)
+            gc.collect()
 else:
     raise SystemExit("Expected main.py or unittest.")

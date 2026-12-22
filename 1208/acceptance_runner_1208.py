@@ -167,4 +167,11 @@ def main():
         except Exception:
             report['passed']=False;report['error']=traceback.format_exc();w.close();code=1
         (out/'acceptance.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8');app.exit(code)
-    QTimer.singleShot(200,run);return app.exec()
+    QTimer.singleShot(200,run)
+    try:
+        return app.exec()
+    finally:
+        # Release child OpenGL views while QApplication and its native backend exist.
+        from PyQt6 import sip
+        if not sip.isdeleted(w):
+            sip.delete(w)

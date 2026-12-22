@@ -143,7 +143,8 @@ class PracticalTests(unittest.TestCase):
         w.send_to_slicer()
         self.assertEqual(w.tabs.currentWidget(),w.settings_panel)
         self.assertAlmostEqual(w.print_height.value(),8)
-        self.assertTrue(w.generate_button.isEnabled())
+        # Geometry transfer is valid without a slicer, but generating G-code is not.
+        self.assertEqual(w.generate_button.isEnabled(), w.prusa_available)
 
     def test_multiple_holes_workflow(self):
         w = self.w

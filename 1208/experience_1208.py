@@ -348,4 +348,10 @@ class ModelEditor(Workbench):
         if event.isAccepted() and visible and self.experience:self.experience.save_preferences()
 
 def main():
-    app=QApplication(sys.argv);w=ModelEditor();w.show();w.viewport.Initialize();return app.exec()
+    app=QApplication(sys.argv);w=ModelEditor();w.show();w.viewport.Initialize()
+    try:
+        return app.exec()
+    finally:
+        from PyQt6 import sip
+        if not sip.isdeleted(w):
+            sip.delete(w)
