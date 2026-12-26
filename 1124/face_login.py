@@ -184,7 +184,7 @@ class FaceEngine:
 
 
 class FaceLogin(QDialog):
-    def __init__(self):
+    def __init__(self, *, integrated=False, owner=None):
         super().__init__()
         self.setWindowTitle("人脸验证 · 3D 打印查看器")
         self.setMinimumSize(820, 460)
@@ -197,7 +197,8 @@ class FaceLogin(QDialog):
         self.closed = False
         self.matches = 0
         self.last_sample = 0
-        self.owner = None
+        self.integrated = integrated
+        self.owner = owner
         self.reenroll_pending = False
         self.reenroll_authorized = False
         self.challenge = ExpressionChallenge()
@@ -206,7 +207,7 @@ class FaceLogin(QDialog):
         self.light_colors = []
         self.light_means = []
         self.engine = FaceEngine()
-        if PROFILE.exists():
+        if not integrated and PROFILE.exists():
             profile = np.load(PROFILE, allow_pickle=False)
             if profile.shape != (128,) or not np.isfinite(profile).all():
                 raise ValueError("本机人脸档案损坏，请恢复 private/owner.npy。")
@@ -296,6 +297,7 @@ class FaceLogin(QDialog):
         note = QLabel("身份比对后按提示完成动作。人脸特征保存在本机 private 文件夹。")
         note.setWordWrap(True)
         layout.addWidget(note)
+        self.note, self.controls = note, layout
         self.timer = QTimer(self)
         self.timer.setInterval(140)
         self.timer.timeout.connect(self.scan)
@@ -389,6 +391,9 @@ class FaceLogin(QDialog):
             self.light_means.append((step, rgb.tolist()))
             self.light_report.setText(f"光照 {step + 1}/3 · 面部均值 R {rgb[0]:.0f}  G {rgb[1]:.0f}  B {rgb[2]:.0f}")
 
+    def open_device(self):
+        return cv2.VideoCapture(0, cv2.CAP_DSHOW)
+
     def start_camera(self):
         if self.closed:
             return
@@ -396,7 +401,7 @@ class FaceLogin(QDialog):
         self.matches = 0
         self.last_match = None
         self.challenge.reset()
-        self.camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+        self.camera = self.open_device()
         if not self.camera.isOpened():
             self.release_camera()
             self.action.setText("重试打开摄像头")
@@ -538,8 +543,11 @@ class FaceLogin(QDialog):
                 owner /= np.linalg.norm(owner)
                 temporary = None
                 try:
-                    PROFILE.parent.mkdir(parents=True, exist_ok=True)
-                    if self.reenroll_authorized:
+                    if not self.integrated:
+                        PROFILE.parent.mkdir(parents=True, exist_ok=True)
+                    if self.integrated:
+                        pass  # Keep enrollment in memory until the challenge succeeds.
+                    elif self.reenroll_authorized:
                         with NamedTemporaryFile(dir=PROFILE.parent, delete=False) as output:
                             temporary = Path(output.name)
                             np.save(output, owner, allow_pickle=False)
@@ -570,7 +578,7 @@ class FaceLogin(QDialog):
         if self.owner is None:
             self.status.setText("请点击「首次录入我的脸」。")
             return
-        if score < MATCH_THRESHOLD:
+        if score is None or not np.isfinite(score) or score < MATCH_THRESHOLD:
             self.pause_identity()
             self.status.setText("相似度不足，请正对摄像头，动作稍小一些。")
             return

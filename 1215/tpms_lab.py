@@ -68,7 +68,7 @@ def prepare(*args,art=False,diameter=1,target=1500,iterations=0,cancel=None):
 
 
 class Lab(QMainWindow):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, *, initial=True):
         super().__init__(parent)
         self.embedded = parent is not None
         if self.embedded:
@@ -300,7 +300,9 @@ class Lab(QMainWindow):
         self.view.GetRenderWindow().GetInteractor().AddObserver('LeftButtonPressEvent',self.clicked,1.0)
         self.lengths = {CAT:float(max(load_model(CAT).extents))}
         self.dirty()
-        if "--art" in sys.argv:
+        if not initial:
+            self.dirty()
+        elif "--art" in sys.argv:
             self.gallery()
         elif "--spinodoid" in sys.argv:
             self.spinodal()

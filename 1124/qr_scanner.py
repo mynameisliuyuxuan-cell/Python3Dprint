@@ -110,7 +110,7 @@ def decode_qr(image, detector, *, enhanced=False):
 
 
 class QRScanner(QMainWindow):
-    def __init__(self):
+    def __init__(self, *, embedded=False):
         super().__init__()
         self.setWindowTitle("OpenCV 实验室 · 二维码识别")
         self.resize(1050, 700)
@@ -191,14 +191,18 @@ class QRScanner(QMainWindow):
         style = HERE.parent / "1117" / "viewer_dark.qss"
         if style.is_file():
             self.setStyleSheet(style.read_text(encoding="utf-8"))
-        QTimer.singleShot(0, self.start_camera)
+        if not embedded:
+            QTimer.singleShot(0, self.start_camera)
+
+    def open_device(self):
+        return cv2.VideoCapture(0, cv2.CAP_DSHOW)
 
     def start_camera(self):
         if self.closed:
             return
         self.release_camera()
         self.manual_exposure.setChecked(False)
-        self.camera = cv2.VideoCapture(0, cv2.CAP_DSHOW)
+        self.camera = self.open_device()
         if not self.camera.isOpened():
             self.release_camera()
             self.statusBar().showMessage("摄像头未打开。可关闭占用摄像头的程序后重试，或导入图片。")
@@ -275,7 +279,8 @@ class QRScanner(QMainWindow):
                 title = " ".join(text.split())
                 self.history[text] = title[:70]
                 self.result_list.addItem(title[:70] or "空白字符内容")
-                self.result_list.setCurrentRow(self.result_list.count() - 1)
+                if self.result_list.currentRow()<0 or not getattr(self, "keep_selection", False):
+                    self.result_list.setCurrentRow(self.result_list.count() - 1)
         self.statusBar().showMessage(
             f"本帧识别 {len(results)} 个二维码 · 累计 {len(self.history)} 条不同内容"
             if results else "尚未解码，请让二维码完整、清晰地出现在画面中"
@@ -293,6 +298,7 @@ class QRScanner(QMainWindow):
             QMessageBox.warning(self, "图片打开失败", str(error))
             return
         self.release_camera()
+        self.clear_results()
         self.process_image(image)
 
     def select_result(self, row):

@@ -163,6 +163,11 @@ def main():
                 else:
                     assert w.tabs.currentWidget() is w.settings_panel
                     report['checks']['periodic_to_slice']=True
+            w.workspace.discard_sessions()
+            QTest.qWait(200)
+            import access_checks
+            access_checks.check(w,out)
+            report['checks']['qr_roundtrip_and_simulated_camera']=True
             report['passed']=True;w.close();code=0
         except Exception:
             report['passed']=False;report['error']=traceback.format_exc();w.close();code=1

@@ -1,0 +1,26 @@
+QDialog, QMainWindow { background:#191f27; color:#e9eff4; }
+QWidget { color:#e0e8ef; font:14px "Microsoft YaHei UI"; }
+QLabel { background:transparent; padding:0; border:0; }
+QLabel#kicker { color:#8cd4bf; font-size:12px; font-weight:600; }
+QLabel#title { color:#f1f6fa; font-size:22px; font-weight:600; }
+QLabel#muted { color:#b1bfcd; font-size:13px; }
+QLabel#info { background:#242e39; color:#cee1ee; border-radius:5px; padding:12px; }
+QLabel#guide { background:#243c39; color:#b9f1dd; font-size:17px; font-weight:600; padding:6px; }
+QLabel#view { background:#10151c; color:#a3b6c8; border-radius:5px; }
+QFrame#loginCard { background:#1d242d; border:1px solid #343e49; border-radius:6px; }
+QPushButton,QLineEdit,QComboBox {background:#2b3542; border:1px solid #414e5e; border-radius:4px; padding:6px 11px; min-height:20px;}
+QPushButton:hover,QLineEdit:focus,QComboBox:focus,QPushButton:focus {border-color:#80c7b3;}
+QPushButton:pressed {background:#375651;}
+QPushButton#primary:enabled {background:#84ceba;border:1px solid #84ceba;color:#112822;font-weight:600;}
+QPushButton#primary:hover {background:#a2e3d1;}
+QPushButton:disabled,QCheckBox:disabled { color:#83909f; }
+QPushButton#danger {color:#ffa69f;}
+QListWidget,QTextEdit {background:#131a22; border:1px solid #313c4a;padding:4px;border-radius:4px;}
+QListWidget::item {padding:7px;}
+QListWidget::item:selected {background:#30504b;color:#b4ecdc;}
+QProgressBar {background:#10161f; border:0; max-height:5px;}
+QProgressBar::chunk {background:#80c7b3;}
+QCheckBox {spacing:7px;}
+QStatusBar {background:#202a35;color:#c2cfdc;}
+QSlider::groove:horizontal {height:4px;background:#43515f;}
+QSlider::handle:horizontal {background:#80c7b3;width:12px;margin:-4px 0;border-radius:6px;}

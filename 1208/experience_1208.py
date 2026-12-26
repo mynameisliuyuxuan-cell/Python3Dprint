@@ -210,6 +210,8 @@ class ModelEditor(Workbench):
         install(self)
         import porous_1208
         porous_1208.install(self)
+        import access_1208
+        access_1208.install(self)
     def showEvent(self,event):
         super().showEvent(event)
         if self.experience:QTimer.singleShot(0,self.experience.clamp_window)
@@ -356,7 +358,13 @@ class ModelEditor(Workbench):
                 self.experience.save_preferences()
 
 def main():
-    app=QApplication(sys.argv);w=ModelEditor();w.show();w.viewport.Initialize()
+    app=QApplication(sys.argv)
+    import access_1208
+    app.setQuitOnLastWindowClosed(False)
+    if not access_1208.unlock():
+        return 0
+    app.setQuitOnLastWindowClosed(True)
+    w=ModelEditor();w.show();w.viewport.Initialize()
     try:
         return app.exec()
     finally:

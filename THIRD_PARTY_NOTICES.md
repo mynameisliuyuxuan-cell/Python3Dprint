@@ -25,3 +25,5 @@ LayerLab 自有代码采用 GPL-3.0-or-later，作者授权见 LICENSE_SCOPE.md�
 素材授权仅代表作者同意课程内置，不替代第三方来源权利。来源不完整的地图/图片应在正式公开分发前继续核验；详见 1208/assets/materials/NOTICE.md。
 
 多孔结构使用 psutil 7.2.2（BSD-3-Clause，随包保留许可）。折纸猫 1027/ORIGAMI_Chat_Free.obj 沿用课程实验素材，未确认再分发许可，仅供本地课程验证，公开发布前须核实授权或替换。
+
+本机课堂验证版增加 zxing-cpp 3.1.1（随附 licenses 中的许可），使用已有的 YuNet、SFace、106 点关键点 ONNX 文件。模型沿用 1124 实验素材，不作为自有代码授权。未经独立许可核实请勿公开分发。

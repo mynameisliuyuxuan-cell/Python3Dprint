@@ -18,4 +18,5 @@ python-dateutil==2.9.0.post0
 six==1.17.0
 networkx==3.7
 psutil==7.2.2
+zxing-cpp==3.1.1
 packaging==26.4

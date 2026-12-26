@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,json,subprocess,zipfile
 ROOT=Path(__file__).resolve().parents[1];release=ROOT/'release';release.mkdir(exist_ok=True)
-bundle=ROOT/'dist/porous/LayerLab';out=ROOT/'docs/release_v1/Porous'
+bundle=ROOT/'../dist/LayerLab';out=ROOT/'../verification'
 records=json.loads((out/'isolated_launch.json').read_text(encoding='utf-8'))
 if [x['mode'] for x in records]!=['full','no_prusa'] or not all(
     x['passed'] and x['exit_code']==0 and x['independent_imports'] and not x['remaining_children']
@@ -24,7 +24,7 @@ for name in tracked:
     p=ROOT/name
     if not p.is_file():continue
     text=p.suffix.lower() in ('.py','.ps1','.spec','.qss','.toml','.md','.txt','.json') or p.name in ('LICENSE','.gitignore')
-    runtime=name=='1027/ORIGAMI_Chat_Free.obj' or name.startswith(('1208/assets/','1208/icons/','1208/samples/','1117/ui_icons/','assets/brand/'))
+    runtime=name.startswith('1124/models/') or name=='1027/ORIGAMI_Chat_Free.obj' or name.startswith(('1208/assets/','1208/icons/','1208/samples/','1117/ui_icons/','assets/brand/'))
     screenshots=name.startswith(('docs/release_v1/P5/','docs/release_v1/Porous/')) and p.suffix.lower()=='.png'
     if text or runtime or screenshots:selected.append((p,'LayerLab-Source/'+name))
 source=archive(release/'LayerLab-v1.0-course-Porous-Source.zip',selected)

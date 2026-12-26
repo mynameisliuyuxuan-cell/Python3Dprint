@@ -47,7 +47,7 @@ def batch(opt):
 from painting import PaintTools,Curve,guide
 
 class Studio(PaintTools,QMainWindow):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None, *, initial=True):
         super().__init__(parent)
         self.embedded = parent is not None
         if self.embedded:
@@ -314,7 +314,8 @@ class Studio(PaintTools,QMainWindow):
         self.view.Initialize()
         self.view.installEventFilter(self)
         self.win.GetInteractor().AddObserver('LeftButtonPressEvent',self.clicked,1)
-        self.preset(5 if '--mix' in sys.argv else 4 if '--local' in sys.argv else 0)
+        if initial:
+            self.preset(5 if '--mix' in sys.argv else 4 if '--local' in sys.argv else 0)
 
     def dirty(self,*_):
         if not hasattr(self,'save'):

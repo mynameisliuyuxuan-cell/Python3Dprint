@@ -44,7 +44,7 @@ def launch(owner, graded):
         QMessageBox.warning(owner, '多孔结构组件缺失', str(error))
         return
 
-    lab = Base(owner.workspace.stack)
+    lab = Base(owner.workspace.stack, initial=not getattr(owner, "receiving_recipe", False))
     title = '梯度设计' if graded else '周期结构'
     lab.setWindowTitle('层构 LayerLab  /  ' + title)
     lab.setWindowIcon(owner.windowIcon())

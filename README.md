@@ -2,6 +2,8 @@
 
 # 层构 LayerLab
 
+本分支已统一模型、周期与梯度工作区。新增可选人脸锁、备用密码及离线二维码分享。详见 [操作与实测说明](docs/security-share.md)。
+
 Python 与 3D 打印课程期末项目。将 STL 加工、图片浮雕、外部切片与真实路径预览放在同一个 PyQt6 桌面工作台中。
 
 当前交付目标 **1.0-course / Windows x64 基础版**。本分支为本地候选验收，不代表已创建正式 Release；下载入口须等作者验收后另行发布。
@@ -24,7 +26,7 @@ Python 与 3D 打印课程期末项目。将 STL 加工、图片浮雕、外部�
 
 ## Windows 基础版
 
-验收通过的本地产物位于 `dist/porous/LayerLab/`，候选归档位于 `release/LayerLab-v1.0-course-Porous-Windows-x64.zip`。这些生成文件不进入 Git 普通历史，当前未发布到 GitHub Release。
+验收通过的本地产物位于 `../dist/LayerLab/`，候选归档位于 `release/LayerLab-v1.0-course-Porous-Windows-x64.zip`。这些生成文件不进入 Git 普通历史，当前未发布到 GitHub Release。
 
 1. 完整解压目录，运行 `LayerLab.exe`；必须保留旁边的 `_internal`。
 2. 普通 STL 加工、工程读写、灰度浮雕不要求安装 Python 或 DPT。

@@ -22,7 +22,12 @@ for folder in ('1215','1222'):
         if not p.name.startswith('check_'):
             datas.append((str(p),'app/'+folder))
 datas.append((str(ROOT/'1027/ORIGAMI_Chat_Free.obj'),'app/1027'))
-hidden=['psutil','PyQt6.QtCore','PyQt6.QtGui','PyQt6.QtWidgets','PyQt6.QtSvg','PyQt6.QtTest','numpy','cv2','manifold3d','vtk','vtkmodules.qt.QVTKRenderWindowInteractor','unittest.mock','networkx']
+for name in ('face_login.py','expression_actions.py','qr_scanner.py'):
+    datas.append((str(ROOT/'1124'/name),'app/1124'))
+for name in ('landmark106.onnx','sface.onnx','yunet.onnx'):
+    datas.append((str(ROOT/'1124/models'/name),'app/1124/models'))
+datas += copy_metadata('zxing-cpp')
+hidden=['zxingcpp','hashlib','secrets','ctypes','psutil','PyQt6.QtCore','PyQt6.QtGui','PyQt6.QtWidgets','PyQt6.QtSvg','PyQt6.QtTest','numpy','cv2','manifold3d','vtk','vtkmodules.qt.QVTKRenderWindowInteractor','unittest.mock','networkx']
 hidden+=collect_submodules('vtkmodules')+collect_submodules('trimesh')
 a=Analysis([str(ROOT/'main.py')],pathex=[],binaries=[],datas=datas,hiddenimports=hidden,
            excludes=own+['torch','torchvision','transformers','huggingface_hub','onnxruntime','PySide6','PySide2','PyQt5','tkinter'],noarchive=False)

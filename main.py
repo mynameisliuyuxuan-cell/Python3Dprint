@@ -6,6 +6,9 @@ def main():
     root=Path(sys._MEIPASS)/'app' if getattr(sys,'frozen',False) else Path(__file__).resolve().parent
     sys.path.insert(0,str(root/'1208'))
     if '--acceptance-dir' in sys.argv:
+        import access_1208
+        if access_1208.PROFILE.exists():
+            raise RuntimeError('请使用独立的未启用安全锁的测试账户运行验收。')
         import acceptance_runner_1208
         return acceptance_runner_1208.main()
     from experience_1208 import main as launch
